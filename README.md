@@ -8,7 +8,7 @@ vanilla JS, self-hosted fonts and a pure-WebGL companion scene (`mesh.js`).
 
 | File | What |
 |---|---|
-| `index.html`, `site.css`, `site.js` | the landing page: hero with interactive CLI preview, pinned 6-step scroll story, pipeline overview, interactive workflow cards, local file tree and v0.1.0 callout; colours follow geumul's tokens in both light and dark modes (system default + nav toggle) |
+| `index.html`, `site.css`, `site.js` | the landing page: live 3D viewport hero with interactive shade modes (`Shaded`, `Wireframe`, `Normals`, `Studio rig`) and CLI dock, 6-stage split-viewport Studio showcase, 4-column architecture strip, interactive Workflow Workbench, clickable On-Disk File Inspector and v0.1.0 release plate; colours follow geumul's tokens in both light and dark modes (system default + nav toggle) |
 | `mesh.js` | pure-WebGL live 3D companion: undulating `그물` net with bojagi cloth patches and the 3D `그물` mark driven by scroll, with CSS fallback and `prefers-reduced-motion` support |
 | `docs/index.html` | "docs are coming" stub matching the site's shell, ready for v0.1.0 |
 | `screens/` | `1x` and `@2x` light + dark screenshots of geumul (`app-studio`, `app-viewer`, `app-library`, `app-home`) and shotkit code/terminal cards (`scene-file`, `cli-loop`) |
