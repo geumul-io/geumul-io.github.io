@@ -51,7 +51,6 @@
   <nav class="nav-links" aria-label="Sections">
     <a href="#studio">Studio</a>
     <a href="#architecture">Architecture</a>
-    <a href="#workbench">Workflows</a>
     <a href="#mycelium">Mycelium</a>
     <a href="#disk">On disk</a>
     <a class="nav-docs" href="docs/">Docs</a>
@@ -263,73 +262,6 @@
   </div>
 </section>
 
-<section class="sec workbench" id="workbench">
-  <div class="wrap">
-    <div class="sec-head sec-head--row">
-      <div>
-        <h2 class="h2 reveal">Workflows</h2>
-      </div>
-      <p class="lede reveal">
-        Four common ways to use it, with the commands for each.
-      </p>
-    </div>
-
-    <div class="wb-grid reveal">
-      <div class="wb-list" role="tablist" aria-label="geumul workflows">
-        <button class="wb-tab is-active" type="button" role="tab" aria-selected="true" data-wf="loop">
-          <span class="wb-dot wb-dot--indigo" aria-hidden="true"></span>
-          <div>
-            <strong>Change, render, look</strong>
-            <span>Edit the file, render a sheet, check it</span>
-          </div>
-        </button>
-
-        <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="lookdev">
-          <span class="wb-dot wb-dot--yellow" aria-hidden="true"></span>
-          <div>
-            <strong>Lookdev &amp; variants</strong>
-            <span>Compare materials and lights, make turntables</span>
-          </div>
-        </button>
-
-        <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="pair">
-          <span class="wb-dot wb-dot--cyan" aria-hidden="true"></span>
-          <div>
-            <strong>Live studio pair</strong>
-            <span>The agent renders from your camera in the app</span>
-          </div>
-        </button>
-
-        <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="versions">
-          <span class="wb-dot wb-dot--jade" aria-hidden="true"></span>
-          <div>
-            <strong>Asset versions</strong>
-            <span>Tags, notes and restores</span>
-          </div>
-        </button>
-      </div>
-
-      <div class="wb-panel" aria-live="polite">
-        <div class="wb-canvas">
-          <svg class="wb-svg" id="wb-svg" viewBox="0 0 520 180" role="img" aria-label="Workflow schematic"></svg>
-        </div>
-        <div class="wb-detail">
-          <h3 id="wb-title">Change, render, look</h3>
-          <p id="wb-desc">An agent edits lights or transforms in a scene file, renders a 4-view contact sheet, looks at the PNG, and adjusts.</p>
-          <div class="cli-cmd">
-            <span class="cli-caret" aria-hidden="true">$</span>
-            <code id="wb-cmd">geumul set showroom lights.key.intensity=4.5 && geumul render showroom --sheet</code>
-            <button class="copy" data-copy aria-label="Copy workflow command">
-              <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-              <svg class="i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec myc" id="mycelium">
   <div class="wrap myc-grid">
     <div class="myc-intro reveal">
@@ -473,7 +405,6 @@
     <nav class="foot-links" aria-label="Footer">
       <a href="#studio">Studio</a>
       <a href="#architecture">Architecture</a>
-      <a href="#workbench">Workflows</a>
       <a href="docs/">Docs</a>
       <a href="https://github.com/geumul-io">GitHub</a>
       <a href="https://mycelium-io.github.io/">Mycelium</a>

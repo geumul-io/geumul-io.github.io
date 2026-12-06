@@ -2,11 +2,10 @@
  * geumul-io.github.io · site.js
  *
  * Coordinates:
- *  - Live 3D viewport shade-mode switcher & scroll transition for mesh.js
+ *  - The hero's shade-mode cycle and scroll transitions for mesh.js
  *  - Theme toggle (dark / light) keeping app screenshots & WebGL in sync
- *  - Split-viewport Studio Showcase switcher (click + prev/next)
- *  - Interactive Workflow Workbench schematic + copyable CLI recipe
- *  - Interactive Project File Inspector
+ *  - The pinned studio walkthrough
+ *  - The on-disk file inspector
  */
 (function () {
   'use strict';
@@ -159,84 +158,6 @@
       });
     });
   });
-
-  // ── WORKFLOW WORKBENCH ──────────────────────────────────────────────────
-  var WORKFLOWS = {
-    loop: {
-      title: 'Change, render, look',
-      desc: 'An agent edits lights or transforms in a scene file, renders a 4-view contact sheet, looks at the PNG, and adjusts.',
-      cmd: 'geumul set showroom lights.key.intensity=4.5 && geumul render showroom --sheet',
-      svg:
-        '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
-        '<rect width="520" height="180" fill="url(#wbg)"/>' +
-        '<path class="wb-edge" d="M124 76 H212 M308 76 H396 M436 100 C436 144, 84 144, 84 100"/>' +
-        '<path class="wb-pulse" d="M124 76 H212"/>' +
-        '<path class="wb-pulse wb-pulse--2" d="M308 76 H396"/>' +
-        '<path class="wb-pulse wb-pulse--3" d="M436 100 C436 144, 84 144, 84 100"/>' +
-        '<rect x="44" y="52" width="80" height="48" rx="6" fill="#3d63b8"/><text x="84" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">scene.json</text>' +
-        '<rect x="212" y="52" width="96" height="48" rx="6" fill="#096a7b"/><text x="260" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">render PNG</text>' +
-        '<rect x="396" y="52" width="80" height="48" rx="6" fill="#4c9a7a"/><text x="436" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">agent</text>' +
-        '<text x="260" y="156" fill="currentColor" fill-opacity="0.58" font-family="Geist Mono,monospace" font-size="11" text-anchor="middle">geumul set → render --sheet → inspect → refine</text>'
-    },
-    lookdev: {
-      title: 'Lookdev & variants',
-      desc: 'Render material or lighting variants side by side with --variants, or an 8-frame turntable GIF with --turntable --gif.',
-      cmd: 'geumul render logo --variants && geumul render logo --turntable 8 --gif',
-      svg:
-        '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
-        '<rect width="520" height="180" fill="url(#wbg)"/>' +
-        '<path class="wb-edge" d="M138 90 L310 38 M138 90 H310 M138 90 L310 142"/>' +
-        '<path class="wb-pulse" d="M138 90 L310 38"/><path class="wb-pulse wb-pulse--2" d="M138 90 H310"/><path class="wb-pulse wb-pulse--3" d="M138 90 L310 142"/>' +
-        '<rect x="48" y="66" width="90" height="48" rx="6" fill="#3d63b8"/><text x="93" y="94" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">logo.scene</text>' +
-        '<rect x="310" y="20" width="146" height="36" rx="6" fill="#c9921a"/><text x="383" y="42" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">variant: warm</text>' +
-        '<rect x="310" y="72" width="146" height="36" rx="6" fill="#d4553f"/><text x="383" y="94" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">variant: clay</text>' +
-        '<rect x="310" y="124" width="146" height="36" rx="6" fill="#4c9a7a"/><text x="383" y="146" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">turntable.gif</text>'
-    },
-    pair: {
-      title: 'Live studio pair',
-      desc: 'Keep geumul app open while the agent works. Orbit to the angle you want and the agent renders from it with --camera studio.',
-      cmd: 'geumul render showroom --camera studio && geumul changes showroom --since 10m',
-      svg:
-        '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
-        '<rect width="520" height="180" fill="url(#wbg)"/>' +
-        '<path class="wb-edge" d="M136 84 H384"/>' +
-        '<path class="wb-pulse" d="M136 84 H384"/><path class="wb-pulse wb-pulse--2" d="M384 84 H136"/>' +
-        '<rect x="46" y="58" width="90" height="52" rx="6" fill="#3d63b8"/><text x="91" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">you · app</text>' +
-        '<rect x="206" y="48" width="108" height="72" rx="6" fill="#096a7b"/><text x="260" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">live studio</text><text x="260" y="100" fill="#d7f7fa" font-family="Geist Mono,monospace" font-size="10" text-anchor="middle">same file</text>' +
-        '<rect x="384" y="58" width="90" height="52" rx="6" fill="#c9921a"/><text x="429" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">agent CLI</text>'
-    },
-    versions: {
-      title: 'Asset versions',
-      desc: 'Every geumul add appends to .geumul/assets.jsonl and stores bytes once by sha256. Tag versions, compare them in Project Home, and restore any old one.',
-      cmd: 'geumul add models/chair.glb --tag hero --note "bevelled seat, teal felt"',
-      svg:
-        '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
-        '<rect width="520" height="180" fill="url(#wbg)"/>' +
-        '<path class="wb-edge" d="M120 84 H210 M290 84 H374"/>' +
-        '<path class="wb-pulse" d="M120 84 H210"/><path class="wb-pulse wb-pulse--3" d="M290 84 H374"/>' +
-        '<rect x="44" y="58" width="76" height="52" rx="6" fill="#3d63b8" fill-opacity="0.6"/><text x="82" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v1</text>' +
-        '<rect x="210" y="58" width="80" height="52" rx="6" fill="#4c9a7a" fill-opacity="0.82"/><text x="250" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v2</text>' +
-        '<rect x="374" y="52" width="102" height="64" rx="6" fill="#096a7b"/><text x="425" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v3 · hero</text><text x="425" y="100" fill="#d7f7fa" font-family="Geist Mono,monospace" font-size="10" text-anchor="middle">sha256</text>'
-    }
-  };
-  function setWorkflow(id) {
-    var wf = WORKFLOWS[id];
-    if (!wf) return;
-    var svg = $('#wb-svg'), t = $('#wb-title'), d = $('#wb-desc'), c = $('#wb-cmd');
-    if (svg) svg.innerHTML = wf.svg;
-    if (t) t.textContent = wf.title;
-    if (d) d.textContent = wf.desc;
-    if (c) c.textContent = wf.cmd;
-    $$('[data-wf]').forEach(function (b) {
-      var on = b.getAttribute('data-wf') === id;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-  }
-  $$('[data-wf]').forEach(function (btn) {
-    btn.addEventListener('click', function () { setWorkflow(btn.getAttribute('data-wf')); });
-  });
-  setWorkflow('loop');
 
   // ── INTERACTIVE ON-DISK FILE INSPECTOR ──────────────────────────────────
   var FILES = {
