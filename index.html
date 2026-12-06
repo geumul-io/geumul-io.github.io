@@ -6,7 +6,7 @@
 <title>geumul · a 3D pipeline for coding agents</title>
 <meta name="description" content="geumul is a 3D pipeline for coding agents: describe a scene in plain files, light and render it from the command line, keep every version, and inspect it live in the studio. Coming with v0.1.0.">
 <meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="geumul · a 3D pipeline for coding agents">
 <meta property="og:description" content="Describe a scene in plain files, render and inspect it from the command line, keep every version, and watch edits live in the studio. Coming with v0.1.0.">
 <meta property="og:image" content="https://geumul-io.github.io/og.png">
@@ -22,9 +22,7 @@
 <link rel="icon" href="logo-256.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="fonts/cormorant-garamond-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>
 (function(){
@@ -40,32 +38,30 @@
 <body>
 <a class="skip" href="#top">Skip to content</a>
 
-<!-- Live 3D companion: undulating 그물 net, bojagi cloth patches, and the 3D
-     mark driven by scroll (mesh.js). Fixed behind the page with CSS fallback. -->
 <canvas id="mesh" aria-hidden="true"></canvas>
 <div class="mesh-fallback" aria-hidden="true"></div>
-<div class="mesh-labels" id="mesh-labels" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <a class="nav-brand" href="#top">
     <img class="brand-mark brand-mark--dark" src="img/geumul-mark-dark.svg" alt="" width="24" height="24">
     <img class="brand-mark brand-mark--light" src="img/geumul-mark-light.svg" alt="" width="24" height="24">
     <span>geumul</span>
+    <span class="nav-ko" lang="ko">그물</span>
   </a>
   <nav class="nav-links" aria-label="Sections">
-    <a href="#how">How it works</a>
-    <a href="#pipeline">Pipeline</a>
-    <a href="#workflows">Workflows</a>
-    <a href="#files">Local files</a>
+    <a href="#studio">Studio</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#workbench">Workflows</a>
+    <a href="#disk">On disk</a>
     <a class="nav-docs" href="docs/">Docs</a>
   </nav>
   <div class="nav-right">
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
-      <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
     <a class="nav-gh" href="https://github.com/geumul-io" aria-label="geumul on GitHub">
-      <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
     <a class="btn btn-primary btn-sm" href="#coming-soon">v0.1.0 soon</a>
   </div>
@@ -73,408 +69,402 @@
 
 <main id="top">
 
-<!-- ── HERO ─────────────────────────────────────────────────────────────── -->
-<section class="hero" data-scene="hero">
-  <div class="hero-inner">
-    <p class="hero-pill">
-      <span class="pill-swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span lang="ko">그물</span> · Korean for “net” · Coming with v0.1.0
-    </p>
-    <h1 class="hero-title">
-      <span class="line"><span>A 3D pipeline</span></span>
-      <span class="line line--serif"><span>built for coding agents.</span></span>
-    </h1>
-    <p class="hero-sub">
-      3D tools are built for a person at a viewport. Coding agents work in text.
-      geumul gives them plain scene files, one-line renders, versioned assets
-      and a live studio you watch together.
-    </p>
+<!-- ── HERO · LIVE 3D VIEWPORT STAGE ───────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-frame wrap">
+    <div class="hero-hud-row" aria-hidden="true">
+      <span class="hud-tag"><span class="bojagi-bar"><i></i><i></i><i></i><i></i></span>viewport · live webgl</span>
+      <span class="hud-readout" id="viewport-hud">az 8° · el 22° · 30mm · pbr-neutral</span>
+    </div>
 
-    <div class="cli-card" data-cli>
-      <div class="cli-tabs" role="tablist" aria-label="Example geumul commands">
-        <button class="cli-tab is-active" role="tab" aria-selected="true" data-tab="render">Render</button>
-        <button class="cli-tab" role="tab" aria-selected="false" data-tab="edit">Edit scene</button>
-        <button class="cli-tab" role="tab" aria-selected="false" data-tab="inspect">Inspect</button>
-        <button class="cli-tab" role="tab" aria-selected="false" data-tab="version">Version</button>
-      </div>
-      <div class="cli-cmd">
-        <span class="cli-caret" aria-hidden="true">$</span>
-        <code data-cli-code>geumul render showroom --sheet</code>
-        <button class="copy" data-copy aria-label="Copy command">
-          <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-          <svg class="i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
-        </button>
-      </div>
-      <div class="cli-out" aria-live="polite">
-        <span class="cli-out-arrow" aria-hidden="true">→</span>
-        <span data-cli-out>.geumul/renders/showroom.sheet.png · 4 views · 280ms</span>
+    <div class="hero-copy">
+      <p class="hero-kicker">A 3D pipeline for coding agents · Coming with v0.1.0</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Describe in text.</span></span>
+        <span class="line line--serif"><span>See it in 3D.</span></span>
+      </h1>
+      <p class="hero-sub">
+        3D tools assume a person at a viewport. Coding agents work in files and
+        terminals. geumul bridges both: plain scene files, one-line renders,
+        versioned assets and a live studio you inspect together.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#studio">Explore the studio <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-outline" href="docs/">Docs (coming)</a>
+        <span class="hero-meta-note">Local app + CLI · Apache-2.0</span>
       </div>
     </div>
 
-    <div class="hero-meta">
-      <a class="btn btn-primary btn-sm" href="#how">
-        See how it works
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-      </a>
-      <a class="hero-link" href="docs/">Docs (coming)</a>
-      <span class="hero-works">Local app + CLI · Apache-2.0 · Sibling of Mycelium</span>
-    </div>
-  </div>
-</section>
-
-<!-- ── HOW · pinned scroll story ────────────────────────────────────────── -->
-<section class="story" id="how">
-  <div class="story-sticky">
-    <div class="story-beats">
-
-      <div class="beat is-active" data-beat="0">
-        <span class="beat-kicker">01 · Scene files</span>
-        <h2>Describe a scene<br><em>in plain files.</em></h2>
-        <p>
-          Every scene is a <code>*.scene.json</code> file in your project: plain
-          JSON with comments for objects, glTF PBR materials, lights and camera.
-          <code>geumul set</code> changes only the fields you name, keeps your
-          comments intact, and rejects invalid edits before they break a render.
-        </p>
-        <img class="beat-shot is-card" data-shot="scene-file"
-             src="screens/scene-file.png" srcset="screens/scene-file.png 1x, screens/scene-file@2x.png 2x"
-             alt="scenes/showroom.scene.json: JSON with comments defining chair, lamp and vase GLBs, felt and oak PBR materials, key and warm lights, and an iso camera.">
+    <!-- Bottom dock: CLI bar on the left, live 3D shade-mode toolbar on the right -->
+    <div class="hero-dock">
+      <div class="cli-dock" data-cli>
+        <div class="cli-dock-head">
+          <div class="cli-tabs" role="tablist" aria-label="Example geumul commands">
+            <button class="cli-tab is-active" role="tab" aria-selected="true" data-tab="render">render</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-tab="edit">set</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-tab="inspect">inspect</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-tab="version">add</button>
+          </div>
+          <span class="cli-dock-hint">one line in, a file out</span>
+        </div>
+        <div class="cli-cmd">
+          <span class="cli-caret" aria-hidden="true">$</span>
+          <code data-cli-code>geumul render showroom --sheet</code>
+          <button class="copy" data-copy aria-label="Copy command">
+            <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <svg class="i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          </button>
+        </div>
+        <div class="cli-out" aria-live="polite">
+          <span class="cli-out-arrow" aria-hidden="true">→</span>
+          <span data-cli-out>.geumul/renders/showroom.sheet.png · 4 views · 280ms</span>
+        </div>
       </div>
 
-      <div class="beat" data-beat="1">
-        <span class="beat-kicker">02 · Agent loop</span>
-        <h2>One line in,<br><em>a file out.</em></h2>
-        <p>
-          Change a light, render a 4-view contact sheet or turntable, and
-          inspect geometry as structured text — all without touching a mouse.
-          <code>stdout</code> returns the path and nothing else, so an agent
-          opens the PNG, looks at what it built, and decides the next edit.
-        </p>
-        <img class="beat-shot is-card" data-shot="cli-loop"
-             src="screens/cli-loop.png" srcset="screens/cli-loop.png 1x, screens/cli-loop@2x.png 2x"
-             alt="Terminal showing geumul set, geumul render showroom --sheet, geumul inspect models/chair.glb, and geumul add returning a versioned token." loading="lazy">
+      <div class="shade-dock" role="group" aria-label="Live 3D viewport shade mode">
+        <span class="shade-label">3D viewport</span>
+        <div class="shade-btns">
+          <button class="shade-btn is-active" type="button" data-shade="shaded" aria-pressed="true">Shaded</button>
+          <button class="shade-btn" type="button" data-shade="wire" aria-pressed="false">Wireframe</button>
+          <button class="shade-btn" type="button" data-shade="normals" aria-pressed="false">Normals</button>
+          <button class="shade-btn" type="button" data-shade="rig" aria-pressed="false">Studio rig</button>
+        </div>
       </div>
-
-      <div class="beat" data-beat="2">
-        <span class="beat-kicker">03 · Live studio</span>
-        <h2>A live studio<br><em>that watches the file.</em></h2>
-        <p>
-          Open any scene in <code>geumul app</code> and it stays live. When an
-          agent runs <code>geumul set</code> or edits the file, the viewport
-          updates within a frame or two while your camera stays put. Edits in
-          the properties panel write back to the same file, with every change
-          recorded in the studio log.
-        </p>
-        <img class="beat-shot" data-shot="app-studio"
-             src="screens/app-studio.png" srcset="screens/app-studio.png 1x, screens/app-studio@2x.png 2x"
-             alt="The geumul studio showing the showroom scene with outliner, live 3D viewport, properties panel and interleaved human and agent edit log." loading="lazy">
-      </div>
-
-      <div class="beat" data-beat="3">
-        <span class="beat-kicker">04 · Inspect &amp; review</span>
-        <h2>Inspect every model,<br><em>and its threads.</em></h2>
-        <p>
-          Flip any asset between shaded, wireframe, normals and UV views.
-          Real-world scale, triangle counts, PBR materials and checks sit right
-          beside the Mycelium threads that mention the asset — linked by an
-          opaque token that survives renames.
-        </p>
-        <img class="beat-shot" data-shot="app-viewer"
-             src="screens/app-viewer.png" srcset="screens/app-viewer.png 1x, screens/app-viewer@2x.png 2x"
-             alt="The geumul 3D viewer inspecting chair.glb at v3 with size, geometry, materials, green checks and linked Mycelium threads." loading="lazy">
-      </div>
-
-      <div class="beat" data-beat="4">
-        <span class="beat-kicker">05 · Asset library</span>
-        <h2>Every version kept,<br><em>never overwritten.</em></h2>
-        <p>
-          Track models, textures, renders and videos across every project on
-          your machine. Every asset gets rendered thumbnails, animated clip
-          badges, tags and content-addressed history — restore any prior version
-          as a new commit without losing a single byte.
-        </p>
-        <img class="beat-shot" data-shot="app-library"
-             src="screens/app-library.png" srcset="screens/app-library.png 1x, screens/app-library@2x.png 2x"
-             alt="The geumul Library browsing 2,383 versioned 3D models and renders across 103 projects with rendered thumbnails and clip counts." loading="lazy">
-      </div>
-
-      <div class="beat" data-beat="5">
-        <span class="beat-kicker">06 · History</span>
-        <h2>A timeline of<br><em>who changed what.</em></h2>
-        <p>
-          Every version records who made it (an agent handle or your name), when
-          it landed and the note explaining why. Move a file, rename it or roll
-          it back — its full lineage travels with its id.
-        </p>
-        <img class="beat-shot" data-shot="app-history"
-             src="screens/app-history.png" srcset="screens/app-history.png 1x, screens/app-history@2x.png 2x"
-             alt="Project history feed listing versioned models and renders by @coder, @design and julia with commit notes and timestamps." loading="lazy">
-      </div>
-
-      <div class="beat-progress" aria-hidden="true"><span></span></div>
     </div>
   </div>
 </section>
 
-<!-- ── PRODUCT SURFACE (night in dark mode, clean paper in light mode) ─── -->
+<!-- ── STUDIO SHOWCASE · LARGE SPLIT-VIEWPORT WALKTHROUGH ──────────────── -->
 <div class="surface-band">
 
-<!-- ── PIPELINE ─────────────────────────────────────────────────────────── -->
-<section class="sec pipeline" id="pipeline">
+<section class="sec showcase" id="studio">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2 reveal">Built for the loop <em>between text and 3D.</em></h2>
+    <div class="sec-head sec-head--row">
+      <div>
+        <span class="sec-kicker">01 · Inside the pipeline</span>
+        <h2 class="h2 reveal">One scene file, <em>every surface in sync.</em></h2>
+      </div>
       <p class="lede reveal">
-        The same rendering code draws both the agent’s headless PNG and the
-        studio viewport you orbit — so what an agent checks is exactly what you
-        see.
+        From plain JSON edits in an agent’s terminal to the live 3D studio and
+        project activity feed — select any stage to inspect the real tool.
       </p>
     </div>
 
-    <div class="pipe-grid">
-      <article class="pipe-card pipe-card--indigo reveal">
-        <span class="pipe-tag">Renderer</span>
+    <div class="stage-grid">
+      <div class="stage-rail" role="tablist" aria-label="Pipeline stages">
+        <button class="stage-item is-active" type="button" role="tab" aria-selected="true" data-stage="0">
+          <span class="stage-num">01</span>
+          <div class="stage-text">
+            <strong>Scene files</strong>
+            <span>JSON with comments for objects, PBR materials, lights and cameras.</span>
+          </div>
+        </button>
+
+        <button class="stage-item" type="button" role="tab" aria-selected="false" data-stage="1">
+          <span class="stage-num">02</span>
+          <div class="stage-text">
+            <strong>Command-line loop</strong>
+            <span><code>set</code>, <code>render --sheet</code>, <code>inspect</code> and <code>add</code> return paths and text.</span>
+          </div>
+        </button>
+
+        <button class="stage-item" type="button" role="tab" aria-selected="false" data-stage="2">
+          <span class="stage-num">03</span>
+          <div class="stage-text">
+            <strong>Live 3D studio</strong>
+            <span>Watches open files live; human edits write back to the same scene.</span>
+          </div>
+        </button>
+
+        <button class="stage-item" type="button" role="tab" aria-selected="false" data-stage="3">
+          <span class="stage-num">04</span>
+          <div class="stage-text">
+            <strong>Model viewer &amp; checks</strong>
+            <span>Shaded, wireframe, normals and UV passes with geometry diagnostics.</span>
+          </div>
+        </button>
+
+        <button class="stage-item" type="button" role="tab" aria-selected="false" data-stage="4">
+          <span class="stage-num">05</span>
+          <div class="stage-text">
+            <strong>Asset library</strong>
+            <span>Thousands of versioned models, clips and renders across projects.</span>
+          </div>
+        </button>
+
+        <button class="stage-item" type="button" role="tab" aria-selected="false" data-stage="5">
+          <span class="stage-num">06</span>
+          <div class="stage-text">
+            <strong>Project home feed</strong>
+            <span>Before → after version cards, scene diffs and notes in one stream.</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="stage-monitor" aria-live="polite">
+        <div class="monitor-bar">
+          <span class="monitor-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="monitor-path" id="stage-path">scenes/showroom.scene.json</span>
+          <span class="monitor-badge" id="stage-cmd">geumul new showroom</span>
+        </div>
+        <div class="monitor-screen">
+          <img class="monitor-img is-active is-card" data-stage-img="0" data-shot="scene-file"
+               src="screens/scene-file.png" srcset="screens/scene-file.png 1x, screens/scene-file@2x.png 2x"
+               alt="scenes/showroom.scene.json: JSON with comments defining objects, PBR materials, lights and camera.">
+          <img class="monitor-img is-card" data-stage-img="1" data-shot="cli-loop"
+               src="screens/cli-loop.png" srcset="screens/cli-loop.png 1x, screens/cli-loop@2x.png 2x"
+               alt="Terminal showing geumul set, render --sheet, inspect and add." loading="lazy">
+          <img class="monitor-img" data-stage-img="2" data-shot="app-studio"
+               src="screens/app-studio.png" srcset="screens/app-studio.png 1x, screens/app-studio@2x.png 2x"
+               alt="geumul Studio showing the showroom scene with outliner, viewport, properties and live edit log." loading="lazy">
+          <img class="monitor-img" data-stage-img="3" data-shot="app-viewer"
+               src="screens/app-viewer.png" srcset="screens/app-viewer.png 1x, screens/app-viewer@2x.png 2x"
+               alt="geumul 3D model viewer inspecting chair.glb with geometry checks, materials and linked threads." loading="lazy">
+          <img class="monitor-img" data-stage-img="4" data-shot="app-library"
+               src="screens/app-library.png" srcset="screens/app-library.png 1x, screens/app-library@2x.png 2x"
+               alt="geumul Library browsing versioned 3D models and renders across 103 projects." loading="lazy">
+          <img class="monitor-img" data-stage-img="5" data-shot="app-home"
+               src="screens/app-home.png" srcset="screens/app-home.png 1x, screens/app-home@2x.png 2x"
+               alt="geumul Project Home showing before and after version cards, scene edits and asset additions." loading="lazy">
+        </div>
+        <div class="monitor-foot">
+          <p id="stage-caption">Plain JSON with comments. <code>geumul set</code> updates only named fields, keeps comments intact, and rejects invalid values before a render runs.</p>
+          <div class="monitor-nav">
+            <button class="icon-step" id="stage-prev" type="button" aria-label="Previous stage">←</button>
+            <span class="monitor-count" id="stage-count">01 / 06</span>
+            <button class="icon-step" id="stage-next" type="button" aria-label="Next stage">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ARCHITECTURE · 4-COLUMN HAIRLINE SPEC STRIP ──────────────────────── -->
+<section class="sec arch" id="architecture">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">02 · Design principles</span>
+      <h2 class="h2 reveal">Built for the loop <em>between text and 3D.</em></h2>
+    </div>
+
+    <div class="spec-strip">
+      <article class="spec-col reveal">
+        <span class="spec-index spec-index--indigo">01 · Renderer</span>
         <h3>Same viewport, headless or live</h3>
         <p>
           <code>geumul render</code> runs the studio’s own scene renderer in a
-          warm headless Chromium. Contact sheets, variants, turntables and
-          <code>--camera studio</code> match your screen pixel for pixel.
+          warm headless Chromium. Contact sheets, <code>--variants</code>,
+          <code>--turntable --gif</code> and <code>--camera studio</code> match
+          your live screen pixel for pixel.
         </p>
       </article>
 
-      <article class="pipe-card pipe-card--jade reveal">
-        <span class="pipe-tag">CLI contract</span>
+      <article class="spec-col reveal">
+        <span class="spec-index spec-index--jade">02 · CLI contract</span>
         <h3>Predictable for agents</h3>
         <p>
-          <code>stdout</code> is the result alone — a file path, a token or
-          <code>--json</code>. Timing and errors stay on <code>stderr</code>,
-          with distinct exit codes for failed checks, bad input or engine issues.
+          <code>stdout</code> prints only the result: a file path, an opaque
+          token or <code>--json</code>. Timing and warnings stay on
+          <code>stderr</code>, with distinct exit codes for failed checks, bad
+          input or engine errors.
         </p>
       </article>
 
-      <article class="pipe-card pipe-card--yellow reveal">
-        <span class="pipe-tag">Versioning</span>
+      <article class="spec-col reveal">
+        <span class="spec-index spec-index--yellow">03 · Versioning</span>
         <h3>Opaque IDs, append-only log</h3>
         <p>
-          Each asset receives an 8-character Crockford id (<code>a_7k2p9qxm</code>)
-          and content-addressed blobs under <code>.geumul/objects/</code>.
-          Renames keep history; restores append a new version.
+          Every tracked asset gets an 8-character Crockford id
+          (<code>a_7k2p9qxm</code>) and sha256 blobs under
+          <code>.geumul/objects/</code>. Renaming or moving a file keeps its
+          history; restoring appends a new version.
         </p>
       </article>
 
-      <article class="pipe-card pipe-card--red reveal">
-        <span class="pipe-tag">Mycelium sibling</span>
-        <h3>Drop a token in any room</h3>
+      <article class="spec-col reveal">
+        <span class="spec-index spec-index--red">04 · Optional link</span>
+        <h3>Works standalone, or with Mycelium</h3>
         <p>
-          <code>geumul ref models/chair.glb --version</code> prints
-          <code>geumul:7k2p9qxm@v3</code>. Paste it in a Mycelium thread and the
-          viewer links back to every discussion that mentioned it.
+          geumul runs cleanly on its own. If you also use
+          <a href="https://mycelium-io.github.io/">Mycelium</a>, an optional
+          link lets <code>geumul:7k2p9qxm@v3</code> tokens in room threads open
+          straight inside the 3D viewer.
         </p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ── WORKFLOWS ────────────────────────────────────────────────────────── -->
-<section class="sec workflows" id="workflows">
+<!-- ── WORKFLOW WORKBENCH · INTERACTIVE 2-COLUMN SCHEMATIC ─────────────── -->
+<section class="sec workbench" id="workbench">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2 reveal">Ways people and agents <em>build 3D together.</em></h2>
+    <div class="sec-head sec-head--row">
+      <div>
+        <span class="sec-kicker">03 · Workflows</span>
+        <h2 class="h2 reveal">How teams <em>iterate on 3D.</em></h2>
+      </div>
       <p class="lede reveal">
-        Start with one agent iterating on a GLB from the terminal, or pair live
-        in the studio and coordinate across a Mycelium room.
+        Pick a workflow to inspect how files, renders and people connect — and
+        the exact commands that drive it.
       </p>
     </div>
 
-    <svg class="wf-defs" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern id="wf-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="0.7"/>
-        </pattern>
-        <linearGradient id="wf-cord" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#3d63b8"/>
-          <stop offset="0.5" stop-color="#5cc7d2"/>
-          <stop offset="1" stop-color="#4c9a7a"/>
-        </linearGradient>
-      </defs>
-    </svg>
+    <div class="wb-grid reveal">
+      <div class="wb-list" role="tablist" aria-label="geumul workflows">
+        <button class="wb-tab is-active" type="button" role="tab" aria-selected="true" data-wf="loop">
+          <span class="wb-dot wb-dot--indigo" aria-hidden="true"></span>
+          <div>
+            <strong>Change, render, look</strong>
+            <span>Autonomous edit → sheet → inspect cycle</span>
+          </div>
+        </button>
 
-    <div class="wf-grid">
-      <article class="wf-card reveal">
-        <div class="wf-stage">
-          <svg class="wf-map" viewBox="0 0 240 116" role="img" aria-label="Loop from scene file to render to agent inspection and back to set.">
-            <rect class="wf-bg" width="240" height="116"/>
-            <path class="wf-edge" d="M 48 52 H 104 M 136 52 H 192 M 192 66 C 192 94, 48 94, 48 66"/>
-            <path class="wf-pulse" d="M 48 52 H 104"/>
-            <path class="wf-pulse wf-pulse--2" d="M 136 52 H 192"/>
-            <path class="wf-pulse wf-pulse--3" d="M 192 66 C 192 94, 48 94, 48 66"/>
-            <rect class="wf-patch wf-patch--indigo" x="30" y="36" width="36" height="32" rx="6"/>
-            <rect class="wf-patch wf-patch--cyan" x="102" y="36" width="36" height="32" rx="6"/>
-            <rect class="wf-patch wf-patch--jade" x="174" y="36" width="36" height="32" rx="6"/>
-            <text x="48" y="55" class="wf-in">.json</text>
-            <text x="120" y="55" class="wf-in">render</text>
-            <text x="192" y="55" class="wf-in">agent</text>
-            <text x="120" y="106">change · render · look</text>
-          </svg>
-        </div>
-        <h3>Change, render, look</h3>
-        <p>An agent tweaks a scene file, renders a 4-view sheet, inspects the PNG and iterates until proportions and lighting hold.</p>
-        <div class="wf-snippet" data-snippet="geumul set shelf lights.key.intensity=5 && geumul render shelf --sheet" data-snippet-label="Change, render, look"></div>
-      </article>
+        <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="lookdev">
+          <span class="wb-dot wb-dot--yellow" aria-hidden="true"></span>
+          <div>
+            <strong>Lookdev &amp; variants</strong>
+            <span>Side-by-side materials, lights &amp; turntables</span>
+          </div>
+        </button>
 
-      <article class="wf-card reveal">
-        <div class="wf-stage">
-          <svg class="wf-map" viewBox="0 0 240 116" role="img" aria-label="One scene fanning out into three material and lighting variants.">
-            <rect class="wf-bg" width="240" height="116"/>
-            <path class="wf-edge" d="M 56 56 L 146 24 M 56 56 H 146 M 56 56 L 146 88"/>
-            <path class="wf-pulse" d="M 56 56 L 146 24"/>
-            <path class="wf-pulse wf-pulse--2" d="M 56 56 H 146"/>
-            <path class="wf-pulse wf-pulse--3" d="M 56 56 L 146 88"/>
-            <rect class="wf-patch wf-patch--indigo" x="24" y="40" width="36" height="32" rx="6"/>
-            <rect class="wf-patch wf-patch--yellow" x="148" y="12" width="60" height="22" rx="5"/>
-            <rect class="wf-patch wf-patch--red" x="148" y="45" width="60" height="22" rx="5"/>
-            <rect class="wf-patch wf-patch--jade" x="148" y="78" width="60" height="22" rx="5"/>
-            <text x="42" y="59" class="wf-in">scene</text>
-            <text x="178" y="26" class="wf-in">warm</text>
-            <text x="178" y="59" class="wf-in">clay</text>
-            <text x="178" y="92" class="wf-in">studio</text>
-          </svg>
-        </div>
-        <h3>Lookdev &amp; variants</h3>
-        <p>Compare materials, lighting setups or angles side by side with <code>--variants</code>, or spin up a quick <code>--turntable --gif</code> for review.</p>
-        <div class="wf-snippet" data-snippet="geumul render logo --variants && geumul render logo --turntable 8 --gif" data-snippet-label="Lookdev & variants"></div>
-      </article>
+        <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="pair">
+          <span class="wb-dot wb-dot--cyan" aria-hidden="true"></span>
+          <div>
+            <strong>Live studio pair</strong>
+            <span>Orbit in the app while the agent shoots your view</span>
+          </div>
+        </button>
 
-      <article class="wf-card reveal">
-        <div class="wf-stage">
-          <svg class="wf-map" viewBox="0 0 240 116" role="img" aria-label="Person in the studio viewport and coding agent editing the same live scene.">
-            <rect class="wf-bg" width="240" height="116"/>
-            <path class="wf-edge" d="M 62 52 H 178"/>
-            <path class="wf-pulse" d="M 62 52 H 178"/>
-            <path class="wf-pulse wf-pulse--rev" d="M 178 52 H 62"/>
-            <rect class="wf-patch wf-patch--indigo" x="22" y="34" width="44" height="36" rx="7"/>
-            <rect class="wf-patch wf-patch--cyan" x="98" y="30" width="44" height="44" rx="8"/>
-            <rect class="wf-patch wf-patch--yellow" x="174" y="34" width="44" height="36" rx="7"/>
-            <text x="44" y="55" class="wf-in">you</text>
-            <text x="120" y="55" class="wf-in">studio</text>
-            <text x="196" y="55" class="wf-in">agent</text>
-            <text x="120" y="98">same file · live reload</text>
-          </svg>
-        </div>
-        <h3>Live studio pair</h3>
-        <p>Orbit the camera in <code>geumul app</code> while your agent shoots from your exact view with <code>--camera studio</code> and writes edits live.</p>
-        <div class="wf-snippet" data-snippet="geumul render showroom --camera studio && geumul changes showroom --since 10m" data-snippet-label="Live studio pair"></div>
-      </article>
+        <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="versions">
+          <span class="wb-dot wb-dot--jade" aria-hidden="true"></span>
+          <div>
+            <strong>Versioned asset library</strong>
+            <span>Tagged snapshots, notes &amp; non-destructive rollbacks</span>
+          </div>
+        </button>
 
-      <article class="wf-card reveal">
-        <div class="wf-stage">
-          <svg class="wf-map" viewBox="0 0 240 116" role="img" aria-label="Stacked versions v1, v2, v3 pointing into content-addressed storage.">
-            <rect class="wf-bg" width="240" height="116"/>
-            <path class="wf-edge" d="M 52 54 H 100 M 128 54 H 174"/>
-            <path class="wf-pulse" d="M 52 54 H 100"/>
-            <path class="wf-pulse wf-pulse--2" d="M 128 54 H 174"/>
-            <rect class="wf-patch wf-patch--indigo" x="22" y="38" width="32" height="32" rx="6" opacity="0.55"/>
-            <rect class="wf-patch wf-patch--jade" x="98" y="38" width="32" height="32" rx="6" opacity="0.8"/>
-            <rect class="wf-patch wf-patch--cyan" x="174" y="34" width="44" height="40" rx="7"/>
-            <text x="38" y="57" class="wf-in">v1</text>
-            <text x="114" y="57" class="wf-in">v2</text>
-            <text x="196" y="57" class="wf-in">v3 ★</text>
-            <text x="120" y="98">.geumul/assets.jsonl → sha256 objects</text>
-          </svg>
-        </div>
-        <h3>Versioned asset library</h3>
-        <p>Snapshot models and textures with notes and tags as they evolve. Nothing is silently overwritten; rolling back creates a clean new version.</p>
-        <div class="wf-snippet" data-snippet='geumul add models/chair.glb --tag hero --note "bevelled seat, teal felt"' data-snippet-label="Versioned asset library"></div>
-      </article>
+        <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="mycelium">
+          <span class="wb-dot wb-dot--red" aria-hidden="true"></span>
+          <div>
+            <strong>Optional Mycelium room</strong>
+            <span>Pass stable asset tokens across a multi-agent team</span>
+          </div>
+        </button>
+      </div>
 
-      <article class="wf-card reveal">
-        <div class="wf-stage">
-          <svg class="wf-map" viewBox="0 0 240 116" role="img" aria-label="A versioned asset token shared across agents in a Mycelium room.">
-            <rect class="wf-bg" width="240" height="116"/>
-            <path class="wf-edge" d="M 120 34 L 54 74 M 120 34 L 186 74 M 54 74 H 186"/>
-            <path class="wf-pulse" d="M 120 34 L 54 74"/>
-            <path class="wf-pulse wf-pulse--2" d="M 120 34 L 186 74"/>
-            <path class="wf-pulse wf-pulse--3" d="M 54 74 H 186"/>
-            <rect class="wf-patch wf-patch--cyan" x="78" y="16" width="84" height="26" rx="13"/>
-            <circle class="wf-node wf-node--indigo" cx="54" cy="74" r="14"/>
-            <circle class="wf-node wf-node--jade" cx="186" cy="74" r="14"/>
-            <text x="120" y="33" class="wf-in">geumul:7k2p@v3</text>
-            <text x="54" y="102">@design</text>
-            <text x="186" y="102">@coder</text>
-          </svg>
+      <div class="wb-panel" aria-live="polite">
+        <div class="wb-canvas">
+          <svg class="wb-svg" id="wb-svg" viewBox="0 0 520 180" role="img" aria-label="Workflow schematic"></svg>
         </div>
-        <h3>Multi-agent Mycelium room</h3>
-        <p>Hand off models by stable token between a design agent, a coder and you in a Mycelium room — every mention links straight back to the viewer.</p>
-        <div class="wf-snippet" data-snippet="geumul ref models/chair.glb --version" data-snippet-label="Multi-agent Mycelium room"></div>
-      </article>
+        <div class="wb-detail">
+          <h3 id="wb-title">Change, render, look</h3>
+          <p id="wb-desc">An agent updates lighting or transforms in a scene file, renders a 4-view light-and-dark contact sheet, opens the PNG to inspect proportions, and refines in the next turn.</p>
+          <div class="cli-cmd">
+            <span class="cli-caret" aria-hidden="true">$</span>
+            <code id="wb-cmd">geumul set showroom lights.key.intensity=4.5 && geumul render showroom --sheet</code>
+            <button class="copy" data-copy aria-label="Copy workflow command">
+              <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <svg class="i-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ── LOCAL FILES ──────────────────────────────────────────────────────── -->
-<section class="sec files" id="files">
-  <div class="wrap files-grid">
-    <div>
-      <h2 class="h2 reveal">Plain files <em>on your own machine.</em></h2>
-      <div class="facts">
-        <div class="fact reveal">
-          <h4>No database</h4>
-          <p>Scenes are JSON with comments. Asset history is an append-only JSONL log beside your models. Diff it, grep it, keep it in git.</p>
-        </div>
-        <div class="fact reveal">
-          <h4>Content-addressed bytes</h4>
-          <p>Every version’s bytes are written and fsynced once under <code>.geumul/objects/</code> by sha256, kept out of git automatically.</p>
-        </div>
-        <div class="fact reveal">
-          <h4>One local server</h4>
-          <p><code>geumul app</code> serves your projects on localhost and watches every open scene file. No cloud account, no Docker.</p>
-        </div>
-        <div class="fact reveal">
-          <h4>Open source</h4>
-          <p>Apache 2.0, built alongside <a href="https://mycelium-io.github.io/">Mycelium</a>.</p>
-        </div>
-      </div>
+<!-- ── ON DISK · INTERACTIVE PROJECT FILE INSPECTOR ─────────────────────── -->
+<section class="sec disk" id="disk">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-kicker">04 · Local storage</span>
+      <h2 class="h2 reveal">Zero database. <em>Just files in your project.</em></h2>
     </div>
 
-    <div class="tree reveal" aria-label="A geumul project on disk">
-<span class="t-root">furniture-studio/</span>
-  <span class="t-dir">models/</span>
-    <span class="t-file">chair.glb</span>             <span class="t-note">tracked · a_7k2p9qxm · v3</span>
-    <span class="t-file">desk-lamp.glb</span>         <span class="t-note">tracked · v3</span>
-  <span class="t-dir">scenes/</span>
-    <span class="t-file">showroom.scene.json</span>   <span class="t-note">plain JSON with comments</span>
-  <span class="t-dir">.geumul/</span>
-    <span class="t-file">assets.jsonl</span>          <span class="t-ok">append-only log (git-tracked)</span>
-    <span class="t-file">config.toml</span>           <span class="t-note">project settings &amp; Mycelium</span>
-    <span class="t-dir">objects/</span>              <span class="t-note">sha256 versioned bytes</span>
-    <span class="t-dir">renders/</span>              <span class="t-note">sheets, stills, turntables</span>
-    <span class="t-dir">studio/</span>               <span class="t-note">human + agent change logs</span>
+    <div class="disk-grid reveal">
+      <div class="disk-tree" role="listbox" aria-label="Inspect project files">
+        <div class="disk-tree-head">
+          <span>furniture-studio/</span>
+          <span class="disk-tree-hint">click any entry to inspect</span>
+        </div>
+        <button class="tree-row is-active" type="button" role="option" aria-selected="true" data-file="scene">
+          <span class="tree-path">scenes/<strong>showroom.scene.json</strong></span>
+          <span class="tree-tag">git</span>
+        </button>
+        <button class="tree-row" type="button" role="option" aria-selected="false" data-file="model">
+          <span class="tree-path">models/<strong>chair.glb</strong></span>
+          <span class="tree-tag">a_7k2p9qxm · v3</span>
+        </button>
+        <button class="tree-row" type="button" role="option" aria-selected="false" data-file="log">
+          <span class="tree-path">.geumul/<strong>assets.jsonl</strong></span>
+          <span class="tree-tag tree-tag--jade">append-only · git</span>
+        </button>
+        <button class="tree-row" type="button" role="option" aria-selected="false" data-file="objects">
+          <span class="tree-path">.geumul/<strong>objects/</strong></span>
+          <span class="tree-tag">ignored by default</span>
+        </button>
+        <button class="tree-row" type="button" role="option" aria-selected="false" data-file="renders">
+          <span class="tree-path">.geumul/<strong>renders/</strong></span>
+          <span class="tree-tag">png · gif</span>
+        </button>
+        <button class="tree-row" type="button" role="option" aria-selected="false" data-file="studio">
+          <span class="tree-path">.geumul/<strong>studio/</strong></span>
+          <span class="tree-tag">edit logs</span>
+        </button>
+        <button class="tree-row" type="button" role="option" aria-selected="false" data-file="config">
+          <span class="tree-path">.geumul/<strong>config.toml</strong></span>
+          <span class="tree-tag">toml</span>
+        </button>
+      </div>
+
+      <div class="disk-inspector" aria-live="polite">
+        <div class="insp-head">
+          <span class="insp-kicker">INSPECT</span>
+          <code id="insp-name">scenes/showroom.scene.json</code>
+        </div>
+        <p class="insp-body" id="insp-desc">
+          Plain JSON with comments describing objects, glTF PBR materials,
+          directional/spot/point lights, environment and camera. Both
+          <code>geumul set</code> and the live studio properties panel write
+          back here without stripping comments.
+        </p>
+        <dl class="insp-meta">
+          <div><dt>Format</dt><dd id="insp-format">JSONC (schema-checked)</dd></div>
+          <div><dt>Git status</dt><dd id="insp-git">Committed with project</dd></div>
+          <div><dt>Written by</dt><dd id="insp-writer">geumul set · studio · editor</dd></div>
+        </dl>
+
+        <div class="disk-pillars">
+          <div><strong>One local server</strong><span><code>geumul app</code> serves localhost; no Docker, no cloud account.</span></div>
+          <div><strong>Ignored by default</strong><span><code>.geumul/.gitignore</code> keeps sha256 blobs and render caches out of git.</span></div>
+          <div><strong>Apache-2.0</strong><span>Open source, built alongside <a href="https://mycelium-io.github.io/">Mycelium</a>.</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 </div><!-- /surface-band -->
 
-<!-- ── CTA ──────────────────────────────────────────────────────────────── -->
-<section class="cta" id="coming-soon" data-scene="cta">
-  <div class="cta-inner">
-    <p class="hero-pill">
-      <span class="pill-swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      Coming with v0.1.0 · Open source under Apache-2.0
-    </p>
-    <h2 class="cta-title">Give your agents<br><em>a 3D studio.</em></h2>
-    <p class="hero-sub">
-      geumul is in active development and hasn’t cut its first public release
-      yet. Follow the organization on GitHub for v0.1.0 — install scripts,
-      binary packages and full documentation land with the release.
-    </p>
-    <div class="cta-actions">
-      <a class="btn btn-primary" href="https://github.com/geumul-io">
-        Follow geumul on GitHub
-        <span aria-hidden="true">→</span>
-      </a>
-      <a class="btn btn-glass" href="docs/">Docs (coming)</a>
-      <a class="btn btn-glass" href="https://mycelium-io.github.io/">Explore Mycelium</a>
+<!-- ── CLOSING PLATE · CENTERED OVER THE ROLLING BOJAGI NET ────────────── -->
+<section class="cta" id="coming-soon">
+  <div class="wrap">
+    <div class="cta-plate">
+      <div class="bojagi-rule" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="cta-kicker"><span lang="ko">그물</span> · Korean for “net” · Apache-2.0</p>
+      <h2 class="cta-title">Coming with v0.1.0.<br><em>Built in the open.</em></h2>
+      <p class="cta-sub">
+        geumul hasn’t cut its first public release yet. Install scripts,
+        packaged binaries and full command documentation publish alongside
+        v0.1.0.
+      </p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://github.com/geumul-io">Follow on GitHub <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="docs/">Docs (coming)</a>
+        <a class="btn btn-outline" href="https://mycelium-io.github.io/">Explore Mycelium</a>
+      </div>
     </div>
   </div>
 </section>
@@ -482,19 +472,14 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <div class="foot-brand">
-      <img class="brand-mark brand-mark--dark" src="img/geumul-mark-dark.svg" alt="" width="28" height="28">
-      <img class="brand-mark brand-mark--light" src="img/geumul-mark-light.svg" alt="" width="28" height="28">
-      <div>
-        <strong>geumul</strong>
-        <span><span lang="ko">그물</span> · One line in, a file out</span>
-      </div>
+      <img class="brand-mark brand-mark--dark" src="img/geumul-mark-dark.svg" alt="" width="24" height="24">
+      <img class="brand-mark brand-mark--light" src="img/geumul-mark-light.svg" alt="" width="24" height="24">
+      <span><strong>geumul</strong> · <span lang="ko">그물</span> · A 3D pipeline for coding agents</span>
     </div>
-    <p class="foot-note">
-      A 3D pipeline for coding agents. Open source under Apache-2.0 — coming with v0.1.0.
-    </p>
     <nav class="foot-links" aria-label="Footer">
-      <a href="#how">How it works</a>
-      <a href="#pipeline">Pipeline</a>
+      <a href="#studio">Studio</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#workbench">Workflows</a>
       <a href="docs/">Docs</a>
       <a href="https://github.com/geumul-io">GitHub</a>
       <a href="https://mycelium-io.github.io/">Mycelium</a>
