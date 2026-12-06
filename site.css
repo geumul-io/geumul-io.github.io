@@ -586,7 +586,10 @@ em { font-style: normal; }
   object-fit: cover;
   object-position: left top;
 }
-.monitor-img.is-card { object-fit: contain; object-position: center; padding: 24px; }
+/* The scene file and terminal shots carry their own window, so they go
+ * unframed. */
+.beat-frame--card { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.beat-card { display: block; width: 100%; height: auto; }
 
 /* Narrow screens and reduced motion: the steps as a plain stack. */
 @media (max-width: 960px), (prefers-reduced-motion: reduce) {
