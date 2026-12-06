@@ -3,17 +3,18 @@
 geumul's website and docs, served by GitHub Pages from `main` at `/` to
 https://geumul-io.github.io/. A push to `main` deploys.
 
-For now it is a splash page (`index.html`) and a docs stub (`docs/`). It is
-static: no build step, no scripts and no third-party requests.
+Static site with no build step: plain HTML, CSS, vanilla JS and a pure-WebGL
+companion scene (`mesh.js`).
 
 | File | What |
 |---|---|
-| `index.html`, `site.css` | the splash page; colours are geumul's tokens, light and dark follow the system |
-| `docs/index.html` | "docs are coming", so the URL exists |
-| `img/` | the 3D logo (360 and 720 px, WebP and PNG) and the SVG marks, copied from `geumul-io/geumul` (`assets/logo/`, `web/src/assets/brand/`, `web/public/favicon.svg`) because the repo is private |
+| `index.html`, `site.css`, `site.js` | the landing page: hero with interactive CLI preview, pinned 6-step scroll story, pipeline overview, interactive workflow cards, local file tree and v0.1.0 callout; colours follow geumul's tokens in both light and dark modes (system default + nav toggle) |
+| `mesh.js` | pure-WebGL live 3D companion: undulating `그물` net with bojagi cloth patches and the 3D `그물` mark driven by scroll, with CSS fallback and `prefers-reduced-motion` support |
+| `docs/index.html` | "docs are coming" stub matching the site's shell, ready for v0.1.0 |
+| `screens/` | `1x` and `@2x` light + dark screenshots of geumul (`app-studio`, `app-viewer`, `app-library`, `app-history`) and shotkit code/terminal cards (`scene-file`, `cli-loop`) |
+| `img/` | the 3D logo (360 and 720 px, WebP and PNG) and the SVG marks from geumul |
 | `og.png` | the link preview, 1200 × 630, made from `assets/logo/geumul-banner.png` |
 | `logo-256.png`, `apple-touch-icon.png` | raster icons from the SVG mark |
 | `fonts/` | IBM Plex Sans (variable, Latin), self-hosted, under the SIL Open Font License (`fonts/OFL.txt`) |
 
-The site's code is Apache-2.0 (`LICENSE`). The layout follows the shape of
-mycelium-io.github.io, but none of its code or content is copied.
+The site's code is Apache-2.0 (`LICENSE`).
