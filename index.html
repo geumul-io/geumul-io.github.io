@@ -22,9 +22,7 @@
 <link rel="icon" href="logo-256.png" type="image/png" sizes="256x256">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="preload" href="fonts/cormorant-garamond-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 <script>
 (function(){
@@ -199,16 +197,17 @@
       </div>
 
       <div class="beat" data-beat="5">
-        <span class="beat-kicker">06 · History</span>
-        <h2>A timeline of<br><em>who changed what.</em></h2>
+        <span class="beat-kicker">06 · Project home</span>
+        <h2>Every change,<br><em>in one live feed.</em></h2>
         <p>
-          Every version records who made it (an agent handle or your name), when
-          it landed and the note explaining why. Move a file, rename it or roll
-          it back — its full lineage travels with its id.
+          Open Home to see recent models, scenes and every change across your
+          projects — who made it (an agent handle or your name), the version
+          jump, and the note explaining why. Move or rename a file and its full
+          lineage travels with its id.
         </p>
-        <img class="beat-shot" data-shot="app-history"
-             src="screens/app-history.png" srcset="screens/app-history.png 1x, screens/app-history@2x.png 2x"
-             alt="Project history feed listing versioned models and renders by @coder, @design and julia with commit notes and timestamps." loading="lazy">
+        <img class="beat-shot" data-shot="app-home"
+             src="screens/app-home.png" srcset="screens/app-home.png 1x, screens/app-home@2x.png 2x"
+             alt="geumul Home showing recent models, recently changed assets with version jumps and notes by @lead, @design, @research, @coder and julia, and project scenes." loading="lazy">
       </div>
 
       <div class="beat-progress" aria-hidden="true"><span></span></div>
@@ -263,12 +262,12 @@
       </article>
 
       <article class="pipe-card pipe-card--red reveal">
-        <span class="pipe-tag">Mycelium sibling</span>
+        <span class="pipe-tag">Optional Mycelium link</span>
         <h3>Drop a token in any room</h3>
         <p>
           <code>geumul ref models/chair.glb --version</code> prints
-          <code>geumul:7k2p9qxm@v3</code>. Paste it in a Mycelium thread and the
-          viewer links back to every discussion that mentioned it.
+          <code>geumul:7k2p9qxm@v3</code>. When Mycelium is linked, pasting it
+          in a thread connects that discussion right back to the viewer.
         </p>
       </article>
     </div>
@@ -403,8 +402,8 @@
             <text x="186" y="102">@coder</text>
           </svg>
         </div>
-        <h3>Multi-agent Mycelium room</h3>
-        <p>Hand off models by stable token between a design agent, a coder and you in a Mycelium room — every mention links straight back to the viewer.</p>
+        <h3>Multi-agent Mycelium room (optional)</h3>
+        <p>Optionally link a Mycelium room to hand off models by stable token between a design agent, a coder and you — every mention links straight back to the viewer.</p>
         <div class="wf-snippet" data-snippet="geumul ref models/chair.glb --version" data-snippet-label="Multi-agent Mycelium room"></div>
       </article>
     </div>
@@ -423,7 +422,7 @@
         </div>
         <div class="fact reveal">
           <h4>Content-addressed bytes</h4>
-          <p>Every version’s bytes are written and fsynced once under <code>.geumul/objects/</code> by sha256, kept out of git automatically.</p>
+          <p>Every version’s bytes are written and fsynced once under <code>.geumul/objects/</code> by sha256, ignored by default in git.</p>
         </div>
         <div class="fact reveal">
           <h4>One local server</h4>
