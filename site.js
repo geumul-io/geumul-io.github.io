@@ -51,7 +51,7 @@
     });
   }
 
-  // ── LIVE 3D SHADE-MODE SWITCHER + SCROLL FOR mesh.js ────────────────────
+  // ── LIVE 3D SHADE-MODE CYCLE + SCROLL FOR mesh.js ────────────────────
   var nav = $('#nav');
   var studio = $('#studio');
   var cta = $('#coming-soon');
@@ -64,26 +64,24 @@
     rig:     { wire: 0.15, normals: 0, rig: 1.0 }
   };
 
-  $$('[data-shade]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var mode = btn.getAttribute('data-shade');
-      var preset = SHADE_PRESETS[mode];
-      if (!preset) return;
-      shadeState = preset;
-      $$('[data-shade]').forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
+  // The hero's net steps through the viewer's four shade modes on its own;
+  // mesh.js eases between them. Reduced motion stays on shaded.
+  var SHADE_ORDER = ['shaded', 'wire', 'normals', 'rig'], shadeIdx = 0;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () {
+      if (document.hidden) return;
+      shadeIdx = (shadeIdx + 1) % SHADE_ORDER.length;
+      shadeState = SHADE_PRESETS[SHADE_ORDER[shadeIdx]];
       onScroll();
-    });
-  });
+    }, 3200);
+  }
 
   function onScroll() {
     var y = window.scrollY;
     var vh = window.innerHeight, vw = window.innerWidth;
     var narrow = vw / Math.max(vh, 1) <= 1.05;
     if (nav) nav.classList.toggle('is-scrolled', y > 18);
+    updateStory(vh);
     if (!window.GeumulMesh) return;
 
     if (!studio || !cta) {
@@ -113,6 +111,25 @@
       window.GeumulMesh.set({ dusk: 1, alpha: 0, net: 0, sculpt: 0 });
     }
   }
+  // The studio walkthrough: 0 where it pins, 1 where it lets go; each step
+  // an equal share of the way. Unpinned (narrow or reduced motion) it's a
+  // plain stack and this does nothing.
+  var story = $('#studio');
+  var beats = story ? $$('.beat', story) : [];
+  var beatBar = story ? $('.beat-progress span', story) : null;
+  var lastBeat = 0;
+  var pinMq = window.matchMedia('(min-width: 961px) and (prefers-reduced-motion: no-preference)');
+  function updateStory(vh) {
+    if (!story || !beats.length || !pinMq.matches) return;
+    var r = story.getBoundingClientRect();
+    var p = Math.min(Math.max(-r.top / Math.max(r.height - vh, 1), 0), 1);
+    var beat = Math.min(beats.length - 1, Math.floor(p * beats.length));
+    if (beat !== lastBeat) {
+      beats.forEach(function (b, i) { b.classList.toggle('is-active', i === beat); });
+      lastBeat = beat;
+    }
+    if (beatBar) beatBar.style.transform = 'scaleX(' + p + ')';
+  }
   var ticking = false;
   function reqTick() {
     if (ticking) return;
@@ -124,18 +141,17 @@
 
   // ── HERO CLI DOCK TABS ──────────────────────────────────────────────────
   var CLI_EXAMPLES = {
-    render:  { cmd: 'geumul render showroom --sheet', out: '.geumul/renders/showroom.sheet.png · 4 views · 280ms' },
-    edit:    { cmd: 'geumul set showroom lights.key.intensity=4.5 objects.chair.rotate.1=20', out: 'scenes/showroom.scene.json · 2 changes · studio updated live' },
-    inspect: { cmd: 'geumul inspect models/chair.glb', out: '48.0 × 92.0 × 48.0 cm · 592 tris · felt, oak · warnings: none' },
-    version: { cmd: 'geumul add models/chair.glb --tag hero --note "bevelled seat, teal felt"', out: 'models/chair.glb · v3 · geumul:7k2p9qxm@v3 · 42 KB' }
+    render:  { cmd: 'geumul render showroom --sheet' },
+    edit:    { cmd: 'geumul set showroom lights.key.intensity=4.5 objects.chair.rotate.1=20' },
+    inspect: { cmd: 'geumul inspect models/chair.glb' },
+    version: { cmd: 'geumul add models/chair.glb --tag hero --note "bevelled seat, teal felt"' }
   };
-  var cliCode = $('[data-cli-code]'), cliOut = $('[data-cli-out]');
+  var cliCode = $('[data-cli-code]');
   $$('.cli-tab').forEach(function (tab) {
     tab.addEventListener('click', function () {
       var ex = CLI_EXAMPLES[tab.getAttribute('data-tab')];
       if (!ex) return;
       if (cliCode) cliCode.textContent = ex.cmd;
-      if (cliOut) cliOut.textContent = ex.out;
       $$('.cli-tab').forEach(function (t) {
         var on = t === tab;
         t.classList.toggle('is-active', on);
@@ -144,45 +160,11 @@
     });
   });
 
-  // ── STUDIO SHOWCASE SWITCHER ────────────────────────────────────────────
-  var STAGES = [
-    { path: 'scenes/showroom.scene.json', cmd: 'geumul set showroom ...', caption: 'Plain JSON with comments. <code>geumul set</code> updates only named fields, preserves comments, and rejects invalid edits before a render runs.' },
-    { path: 'terminal · furniture-studio', cmd: 'geumul render --sheet', caption: 'One line in, a file out. <code>stdout</code> prints only the rendered PNG path or inspection text so coding agents can read it back immediately.' },
-    { path: '/studio/furniture-studio/showroom', cmd: 'geumul app', caption: 'The live studio watches open scene files: agent saves appear within a frame or two while your camera stays put, and UI edits write back to disk.' },
-    { path: '/view/furniture-studio?file=models/chair.glb', cmd: 'geumul inspect chair.glb', caption: 'Inspect real-world scale, triangle budgets, PBR materials and checks — plus flip between shaded, wireframe, normals and UV views.' },
-    { path: '/library · 103 projects · 2,383 assets', cmd: 'geumul assets --animated', caption: 'Browse every model, texture and render across local projects with cached WebP thumbnails, animation clip badges and tags.' },
-    { path: '/p/furniture-studio · Home', cmd: 'geumul versions chair.glb', caption: 'Every change in one live project feed: before → after version cards, scene property diffs, tags and notes attributed to you or an agent.' }
-  ];
-  var activeStage = 0;
-  function setStage(idx) {
-    activeStage = (idx + STAGES.length) % STAGES.length;
-    var st = STAGES[activeStage];
-    var pEl = $('#stage-path'), cEl = $('#stage-cmd'), capEl = $('#stage-caption'), cntEl = $('#stage-count');
-    if (pEl) pEl.textContent = st.path;
-    if (cEl) cEl.textContent = st.cmd;
-    if (capEl) capEl.innerHTML = st.caption;
-    if (cntEl) cntEl.textContent = '0' + (activeStage + 1) + ' / 0' + STAGES.length;
-    $$('[data-stage]').forEach(function (b, i) {
-      var on = i === activeStage;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    $$('[data-stage-img]').forEach(function (img, i) {
-      img.classList.toggle('is-active', i === activeStage);
-    });
-  }
-  $$('[data-stage]').forEach(function (btn) {
-    btn.addEventListener('click', function () { setStage(parseInt(btn.getAttribute('data-stage'), 10)); });
-  });
-  var prevBtn = $('#stage-prev'), nextBtn = $('#stage-next');
-  if (prevBtn) prevBtn.addEventListener('click', function () { setStage(activeStage - 1); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { setStage(activeStage + 1); });
-
   // ── WORKFLOW WORKBENCH ──────────────────────────────────────────────────
   var WORKFLOWS = {
     loop: {
       title: 'Change, render, look',
-      desc: 'An agent adjusts lights or transforms in a scene file, renders a 4-view light-and-dark contact sheet, reads the PNG back to verify proportions, and iterates.',
+      desc: 'An agent edits lights or transforms in a scene file, renders a 4-view contact sheet, looks at the PNG, and adjusts.',
       cmd: 'geumul set showroom lights.key.intensity=4.5 && geumul render showroom --sheet',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
@@ -198,7 +180,7 @@
     },
     lookdev: {
       title: 'Lookdev & variants',
-      desc: 'Compare multiple material or lighting variants side by side with --variants, or spin up an 8-frame --turntable --gif for review without touching a GUI.',
+      desc: 'Render material or lighting variants side by side with --variants, or an 8-frame turntable GIF with --turntable --gif.',
       cmd: 'geumul render logo --variants && geumul render logo --turntable 8 --gif',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
@@ -212,7 +194,7 @@
     },
     pair: {
       title: 'Live studio pair',
-      desc: 'Keep geumul app open while your agent works. Orbit to the exact angle you want; the agent shoots from your live camera with --camera studio and logs every change.',
+      desc: 'Keep geumul app open while the agent works. Orbit to the angle you want and the agent renders from it with --camera studio.',
       cmd: 'geumul render showroom --camera studio && geumul changes showroom --since 10m',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
@@ -224,8 +206,8 @@
         '<rect x="384" y="58" width="90" height="52" rx="6" fill="#c9921a"/><text x="429" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">agent CLI</text>'
     },
     versions: {
-      title: 'Versioned asset library',
-      desc: 'Every geumul add appends to .geumul/assets.jsonl and stores bytes once by sha256. Tag hero versions, compare v2 → v3 in Project Home, and restore any old version safely.',
+      title: 'Asset versions',
+      desc: 'Every geumul add appends to .geumul/assets.jsonl and stores bytes once by sha256. Tag versions, compare them in Project Home, and restore any old one.',
       cmd: 'geumul add models/chair.glb --tag hero --note "bevelled seat, teal felt"',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
@@ -235,19 +217,6 @@
         '<rect x="44" y="58" width="76" height="52" rx="6" fill="#3d63b8" fill-opacity="0.6"/><text x="82" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v1</text>' +
         '<rect x="210" y="58" width="80" height="52" rx="6" fill="#4c9a7a" fill-opacity="0.82"/><text x="250" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v2</text>' +
         '<rect x="374" y="52" width="102" height="64" rx="6" fill="#096a7b"/><text x="425" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v3 · hero</text><text x="425" y="100" fill="#d7f7fa" font-family="Geist Mono,monospace" font-size="10" text-anchor="middle">sha256</text>'
-    },
-    mycelium: {
-      title: 'Optional Mycelium room',
-      desc: 'geumul works standalone, and optionally links to a Mycelium room. Paste a stable asset token like geumul:7k2p9qxm@v3 in a thread and it surfaces right beside the model in the viewer.',
-      cmd: 'geumul ref models/chair.glb --version',
-      svg:
-        '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
-        '<rect width="520" height="180" fill="url(#wbg)"/>' +
-        '<path class="wb-edge" d="M260 56 L118 124 M260 56 L402 124 M118 124 H402"/>' +
-        '<path class="wb-pulse" d="M260 56 L118 124"/><path class="wb-pulse wb-pulse--2" d="M260 56 L402 124"/><path class="wb-pulse wb-pulse--3" d="M118 124 H402"/>' +
-        '<rect x="172" y="26" width="176" height="40" rx="6" fill="#096a7b"/><text x="260" y="50" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">geumul:7k2p9qxm@v3</text>' +
-        '<rect x="68" y="104" width="100" height="40" rx="6" fill="#3d63b8"/><text x="118" y="128" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">@design</text>' +
-        '<rect x="352" y="104" width="100" height="40" rx="6" fill="#4c9a7a"/><text x="402" y="128" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">@coder</text>'
     }
   };
   function setWorkflow(id) {
@@ -272,7 +241,7 @@
   // ── INTERACTIVE ON-DISK FILE INSPECTOR ──────────────────────────────────
   var FILES = {
     scene:   { name: 'scenes/showroom.scene.json', desc: 'Plain JSON with comments describing objects, glTF PBR materials, directional/spot/point lights, environment and camera. Both <code>geumul set</code> and the live studio properties panel write back here without stripping comments.', format: 'JSONC (schema-checked)', git: 'Committed with project', writer: 'geumul set · studio · editor' },
-    model:   { name: 'models/chair.glb', desc: 'Your working 3D asset on disk. Any edits made outside geumul show as <em>changed on disk</em> until <code>geumul add</code> snapshots the next version — nothing is versioned behind your back.', format: 'GLB / glTF / OBJ / FBX / USDZ', git: 'Working file', writer: 'your 3D tools · agents' },
+    model:   { name: 'models/chair.glb', desc: 'Your working 3D asset on disk. Any edits made outside geumul show as <em>changed on disk</em> until <code>geumul add</code> snapshots the next version. Nothing is versioned without you asking.', format: 'GLB / glTF / OBJ / FBX / USDZ', git: 'Working file', writer: 'your 3D tools · agents' },
     log:     { name: '.geumul/assets.jsonl', desc: 'Append-only event log recording every add, version, tag, rename, move and restore with timestamp, author (<code>agent:&lt;name&gt;</code> or user) and commit note. Diffable and small enough to commit.', format: 'JSON Lines (append-only)', git: 'Committed with project', writer: 'geumul server / CLI lock' },
     objects: { name: '.geumul/objects/', desc: 'Content-addressed bytes for every recorded asset version, stored once by sha256 and fsynced before the log line lands. Swept by <code>geumul gc</code> and ignored by default via <code>.geumul/.gitignore</code>.', format: 'sha256 raw blobs', git: 'Ignored by default', writer: 'geumul add · restore' },
     renders: { name: '.geumul/renders/', desc: 'Working PNG stills, 4-view contact sheets, variant comparisons and turntable GIFs emitted by <code>geumul render</code> for coding agents to read back.', format: 'PNG · WebP · GIF', git: 'Ignored by default', writer: 'geumul render' },
