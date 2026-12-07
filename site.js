@@ -238,6 +238,59 @@
   });
   setWorkflow('loop');
 
+  // ── WHAT THE AGENT SEES · WAKE / REF / INSPECT TABS ─────────────────────
+  var AGENT_VIEWS = {
+    wake: {
+      tag: 'Mycelium wake',
+      html:
+        '<span class="at-dim">┌ @alex · in robotics</span>\n' +
+        '<span class="at-dim">│</span> can the gripper fingers sit wider?\n' +
+        '<span class="at-dim">│</span>\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">↳ geumul:robotics/scene/arm</span> · change 12 · selected: wrist\n' +
+        '<span class="at-dim">│</span>   · pins: ① gripper · view from 0.9,0.7,1.1 to 0,0.34,0 at 35°\n' +
+        '<span class="at-dim">│ (agents: run geumul ref or geumul render on the line above)</span>\n' +
+        '<span class="at-dim">│</span> <span class="at-jade">[[uploads/geumul-view.png]]</span>\n' +
+        '<span class="at-dim">└</span>'
+    },
+    ref: {
+      tag: 'resolve the ↳ line',
+      html:
+        '<span class="at-dim">$</span> <span class="at-acc">geumul ref</span> "↳ geumul:robotics/scene/arm · change 12 · …"\n' +
+        'scenes/arm.scene.json  · 1 objects · change 12 of 12\n' +
+        'robot-arm   models/robot-arm.glb   <span class="at-jade">v3 by design</span> · "wider grip"\n' +
+        'selected    wrist\n' +
+        'pins        ① gripper [0, 0.62, -0.54]\n' +
+        'view        from 0.9,0.7,1.1 to 0,0.34,0 at 35°\n' +
+        '<span class="at-dim">[geumul] ref · 4ms · robotics/scene/arm</span>'
+    },
+    inspect: {
+      tag: 'geometry as text',
+      html:
+        '<span class="at-dim">$</span> <span class="at-acc">geumul inspect</span> arm\n' +
+        'scenes/arm.scene.json  · geumul scene · m · 1 objects · 1 lights\n' +
+        'size        0.32 × 0.68 × 0.74 m  (w × h × d)\n' +
+        'triangles   900  · clips: Idle, Wave, Pick\n' +
+        'materials   grip · steel · arm paint · base\n' +
+        'lights      key directional 4.5 lx · shadow\n' +
+        '<span class="at-dim">[geumul] inspect · 3ms · arm</span>'
+    }
+  };
+  var agentPre = $('#agent-pre code');
+  var agentTag = $('#agent-term-tag');
+  $$('[data-agent-tab]').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var view = AGENT_VIEWS[tab.getAttribute('data-agent-tab')];
+      if (!view) return;
+      if (agentPre) agentPre.innerHTML = view.html;
+      if (agentTag) agentTag.textContent = view.tag;
+      $$('[data-agent-tab]').forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    });
+  });
+
   // ── INTERACTIVE ON-DISK FILE INSPECTOR ──────────────────────────────────
   var FILES = {
     scene:   { name: 'scenes/showroom.scene.json', desc: 'Plain JSON with comments describing objects, glTF PBR materials, directional/spot/point lights, environment and camera. Both <code>geumul set</code> and the live studio properties panel write back here without stripping comments.', format: 'JSONC (schema-checked)', git: 'Committed with project', writer: 'geumul set · studio · editor' },
