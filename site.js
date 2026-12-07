@@ -3,7 +3,7 @@
  *
  * Coordinates:
  *  - Live 3D viewport shade-mode switcher & scroll transition for mesh.js
- *  - Theme toggle (dark / light) keeping app screenshots & WebGL in sync
+ *  - Theme toggle (dark / light) syncing app screenshots & WebGL
  *  - Split-viewport Studio Showcase switcher (click + prev/next)
  *  - Interactive Workflow Workbench schematic + copyable CLI recipe
  *  - Interactive Project File Inspector
@@ -144,7 +144,7 @@
     render:  { cmd: 'geumul render showroom --sheet' },
     edit:    { cmd: 'geumul set showroom lights.key.intensity=4.5 objects.chair.rotate.1=20' },
     inspect: { cmd: 'geumul inspect models/chair.glb' },
-    version: { cmd: 'geumul add models/chair.glb --tag hero --note "bevelled seat, teal felt"' }
+    version: { cmd: 'geumul add models/chair.glb --tag hero --note "beveled seat, teal felt"' }
   };
   var cliCode = $('[data-cli-code]');
   $$('.cli-tab').forEach(function (tab) {
@@ -194,7 +194,7 @@
     },
     pair: {
       title: 'Live studio pair',
-      desc: 'Keep geumul app open while the agent works. Orbit to the angle you want and the agent renders from it with --camera studio.',
+      desc: 'Leave geumul app open while the agent works. Orbit to the angle you want and the agent renders from it with --camera studio.',
       cmd: 'geumul render showroom --camera studio && geumul changes showroom --since 10m',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
@@ -208,7 +208,7 @@
     versions: {
       title: 'Asset versions',
       desc: 'Every geumul add appends to .geumul/assets.jsonl and stores bytes once by sha256. Tag versions, compare them in Project Home, and restore any old one.',
-      cmd: 'geumul add models/chair.glb --tag hero --note "bevelled seat, teal felt"',
+      cmd: 'geumul add models/chair.glb --tag hero --note "beveled seat, teal felt"',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
         '<rect width="520" height="180" fill="url(#wbg)"/>' +
@@ -241,11 +241,11 @@
   // ── INTERACTIVE ON-DISK FILE INSPECTOR ──────────────────────────────────
   var FILES = {
     scene:   { name: 'scenes/showroom.scene.json', desc: 'Plain JSON with comments describing objects, glTF PBR materials, directional/spot/point lights, environment and camera. Both <code>geumul set</code> and the live studio properties panel write back here without stripping comments.', format: 'JSONC (schema-checked)', git: 'Committed with project', writer: 'geumul set · studio · editor' },
-    model:   { name: 'models/chair.glb', desc: 'Your working 3D asset on disk. Any edits made outside geumul show as <em>changed on disk</em> until <code>geumul add</code> snapshots the next version. Nothing is versioned without you asking.', format: 'GLB / glTF / OBJ / FBX / USDZ', git: 'Working file', writer: 'your 3D tools · agents' },
+    model:   { name: 'models/chair.glb', desc: 'Your working 3D asset on disk. Any changes made outside geumul show as <em>changed on disk</em> until <code>geumul add</code> snapshots the next version. Nothing is versioned without you asking.', format: 'GLB / glTF / OBJ / FBX / USDZ', git: 'Working file', writer: 'your 3D tools · agents' },
     log:     { name: '.geumul/assets.jsonl', desc: 'Append-only event log recording every add, version, tag, rename, move and restore with timestamp, author (<code>agent:&lt;name&gt;</code> or user) and commit note. Diffable and small enough to commit.', format: 'JSON Lines (append-only)', git: 'Committed with project', writer: 'geumul server / CLI lock' },
     objects: { name: '.geumul/objects/', desc: 'Content-addressed bytes for every recorded asset version, stored once by sha256 and fsynced before the log line lands. Swept by <code>geumul gc</code> and ignored by default via <code>.geumul/.gitignore</code>.', format: 'sha256 raw blobs', git: 'Ignored by default', writer: 'geumul add · restore' },
     renders: { name: '.geumul/renders/', desc: 'Working PNG stills, 4-view contact sheets, variant comparisons and turntable GIFs emitted by <code>geumul render</code> for coding agents to read back.', format: 'PNG · WebP · GIF', git: 'Ignored by default', writer: 'geumul render' },
-    studio:  { name: '.geumul/studio/', desc: 'Per-scene edit journals (<code>&lt;scene&gt;.log.jsonl</code>) recording human and agent property edits in words so <code>geumul changes --since 10m</code> answers what moved.', format: 'JSON Lines', git: 'Ignored by default', writer: 'geumul set · studio' },
+    studio:  { name: '.geumul/studio/', desc: 'Per-scene change logs (<code>&lt;scene&gt;.log.jsonl</code>) recording human and agent property changes so <code>geumul changes --since 10m</code> shows what moved.', format: 'JSON Lines', git: 'Ignored by default', writer: 'geumul set · studio' },
     config:  { name: '.geumul/config.toml', desc: 'Project-level settings in TOML (user name, server URL, optional Mycelium room link) that override <code>~/.geumul/config.toml</code>.', format: 'TOML', git: 'Committed with project', writer: 'geumul config set' }
   };
   $$('[data-file]').forEach(function (row) {
