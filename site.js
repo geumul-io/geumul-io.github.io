@@ -54,7 +54,7 @@
   // ── LIVE 3D SHADE-MODE CYCLE + SCROLL FOR mesh.js ────────────────────
   var nav = $('#nav');
   var studio = $('#studio');
-  var cta = $('#coming-soon');
+  var cta = $('#install');
   var shadeState = { wire: 0, normals: 0, rig: 0.22 };
 
   var SHADE_PRESETS = {
@@ -291,6 +291,63 @@
     if (io && !reduced) io.observe(el);
     else el.classList.add('in');
   });
+
+  // ── VERSION + DOWNLOADS ─────────────────────────────────────────────────
+  // release.json is updated by .github/workflows/release-info.yml so the page
+  // reads the latest tag and available desktop builds from its own origin
+  // instead of hitting GitHub's per-IP API limit from visitors' browsers.
+  var LATEST = 'https://github.com/geumul-io/geumul/releases/latest/download/';
+  var APPS = {
+    Mac: { asset: 'geumul-macos-arm64.dmg', has: 'dmg' },
+    Windows: { asset: 'geumul-windows-x86_64-setup.exe', has: 'windows' },
+    Linux: { asset: 'geumul-linux-x86_64.AppImage', has: 'appimage' }
+  };
+  function platform() {
+    var ua = navigator.userAgent;
+    if (/Android|iPhone|iPad|iPod|CrOS/.test(ua)) return null;
+    if (/Windows NT/.test(ua)) return 'Windows';
+    if (/Macintosh/.test(ua)) return navigator.maxTouchPoints > 1 ? null : 'Mac';
+    if (/Linux|X11/.test(ua)) return 'Linux';
+    return null;
+  }
+  if ($('#version-link') || $('[data-release-tag]')) fetch('release.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.tag) return;
+      var verLink = $('#version-link');
+      if (verLink) verLink.textContent = 'Releases · ' + d.tag;
+      $$('[data-release-tag]').forEach(function (el) { el.textContent = d.tag; });
+      var mine = platform();
+      var app = mine && d[APPS[mine].has] ? mine : d.dmg ? 'Mac' : d.appimage ? 'Linux' : d.windows ? 'Windows' : null;
+      if (!app) return;
+      $$('.app-dl').forEach(function (btn) {
+        btn.href = LATEST + APPS[app].asset;
+        var label = $('[data-app-label]', btn);
+        if (label) label.textContent = 'Download for ' + app;
+        var v = document.createElement('span');
+        v.textContent = d.tag;
+        v.style.opacity = '0.6';
+        btn.appendChild(v);
+        btn.setAttribute('aria-label', 'Download geumul ' + d.tag + ' for ' + app);
+        btn.hidden = false;
+      });
+      var others = Object.keys(APPS).filter(function (p) { return p !== app && d[APPS[p].has]; });
+      var line = $('[data-app-platforms]');
+      if (!line || !others.length) return;
+      line.appendChild(document.createTextNode('Also for '));
+      others.forEach(function (p, i) {
+        if (i) line.appendChild(document.createTextNode(' · '));
+        var a = document.createElement('a');
+        a.href = LATEST + APPS[p].asset;
+        a.textContent = p;
+        line.appendChild(a);
+      });
+      if (others.some(function (p) { return p !== 'Mac'; })) {
+        line.appendChild(document.createTextNode(' (Linux and Windows are in preview)'));
+      }
+      line.hidden = false;
+    })
+    .catch(function () {});
 
   // ── BOOT ────────────────────────────────────────────────────────────────
   onScroll();
