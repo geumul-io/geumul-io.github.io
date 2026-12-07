@@ -243,11 +243,11 @@
     wake: {
       tag: 'Mycelium wake',
       html:
-        '<span class="at-dim">┌ @alex · in furniture-studio</span>\n' +
-        '<span class="at-dim">│</span> can the chair back go thinner?\n' +
+        '<span class="at-dim">┌ @alex · in robotics</span>\n' +
+        '<span class="at-dim">│</span> can the gripper fingers sit wider?\n' +
         '<span class="at-dim">│</span>\n' +
-        '<span class="at-dim">│</span> <span class="at-acc">↳ geumul:furniture-studio/scene/kitchen</span> · change 12 · selected: chair\n' +
-        '<span class="at-dim">│</span>   · pins: ① upper back · view from 1.2,0.9,2 to 0,0.4,0 at 50°\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">↳ geumul:robotics/scene/arm</span> · change 12 · selected: wrist\n' +
+        '<span class="at-dim">│</span>   · pins: ① gripper · view from 0.9,0.7,1.1 to 0,0.34,0 at 35°\n' +
         '<span class="at-dim">│ (agents: run geumul ref or geumul render on the line above)</span>\n' +
         '<span class="at-dim">│</span> <span class="at-jade">[[uploads/geumul-view.png]]</span>\n' +
         '<span class="at-dim">└</span>'
@@ -255,24 +255,24 @@
     ref: {
       tag: 'resolve the ↳ line',
       html:
-        '<span class="at-dim">$</span> <span class="at-acc">geumul ref</span> "↳ geumul:furniture-studio/scene/kitchen · change 12 · …"\n' +
-        'scenes/kitchen.scene.json  · 4 objects · change 12 of 12\n' +
-        'chair       models/chair.glb   <span class="at-jade">v4 by design</span> · "beveled seat, teal felt"\n' +
-        'selected    chair\n' +
-        'pins        ① upper back [0.4, 0.8, 0]\n' +
-        'view        from 1.2,0.9,2 to 0,0.4,0 at 50°\n' +
-        '<span class="at-dim">[geumul] ref · 4ms · furniture-studio/scene/kitchen</span>'
+        '<span class="at-dim">$</span> <span class="at-acc">geumul ref</span> "↳ geumul:robotics/scene/arm · change 12 · …"\n' +
+        'scenes/arm.scene.json  · 1 objects · change 12 of 12\n' +
+        'robot-arm   models/robot-arm.glb   <span class="at-jade">v3 by design</span> · "wider grip"\n' +
+        'selected    wrist\n' +
+        'pins        ① gripper [0, 0.62, -0.54]\n' +
+        'view        from 0.9,0.7,1.1 to 0,0.34,0 at 35°\n' +
+        '<span class="at-dim">[geumul] ref · 4ms · robotics/scene/arm</span>'
     },
     inspect: {
       tag: 'geometry as text',
       html:
-        '<span class="at-dim">$</span> <span class="at-acc">geumul inspect</span> models/chair.glb\n' +
-        'models/chair.glb  · glb · 0.48 × 0.92 × 0.48 m (w × h × d)\n' +
-        'triangles   592  · vertices 1,056  · 8 meshes\n' +
-        'materials   felt (roughness 0.90) · oak (roughness 0.60)\n' +
-        'clips       none\n' +
-        'warnings    <span class="at-jade">none</span>\n' +
-        '<span class="at-dim">[geumul] inspect · 3ms · chair.glb</span>'
+        '<span class="at-dim">$</span> <span class="at-acc">geumul inspect</span> arm\n' +
+        'scenes/arm.scene.json  · geumul scene · m · 1 objects · 1 lights\n' +
+        'size        0.32 × 0.68 × 0.74 m  (w × h × d)\n' +
+        'triangles   900  · clips: Idle, Wave, Pick\n' +
+        'materials   grip · steel · arm paint · base\n' +
+        'lights      key directional 4.5 lx · shadow\n' +
+        '<span class="at-dim">[geumul] inspect · 3ms · arm</span>'
     }
   };
   var agentPre = $('#agent-pre code');
