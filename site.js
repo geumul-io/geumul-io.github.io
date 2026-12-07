@@ -242,7 +242,7 @@
   var FILES = {
     scene:   { name: 'scenes/showroom.scene.json', desc: 'Plain JSON with comments describing objects, glTF PBR materials, directional/spot/point lights, environment and camera. Both <code>geumul set</code> and the live studio properties panel write back here without stripping comments.', format: 'JSONC (schema-checked)', git: 'Committed with project', writer: 'geumul set · studio · editor' },
     model:   { name: 'models/chair.glb', desc: 'Your working 3D asset on disk. Any changes made outside geumul show as <em>changed on disk</em> until <code>geumul add</code> snapshots the next version. Nothing is versioned without you asking.', format: 'GLB / glTF / OBJ / FBX / USDZ', git: 'Working file', writer: 'your 3D tools · agents' },
-    log:     { name: '.geumul/assets.jsonl', desc: 'Append-only event log recording every add, version, tag, rename, move and restore with timestamp, author (<code>agent:&lt;name&gt;</code> or user) and commit note. Diffable and small enough to commit.', format: 'JSON Lines (append-only)', git: 'Committed with project', writer: 'geumul server / CLI lock' },
+    log:     { name: '.geumul/assets.jsonl', desc: 'Append-only event log recording every add, version, tag, rename, move and restore with timestamp, author (<code>agent:&lt;name&gt;</code> or user) and commit note. Diffable and small enough to commit.', format: 'JSON Lines (append-only)', git: 'Committed with project', writer: 'Geumul server / CLI lock' },
     objects: { name: '.geumul/objects/', desc: 'Content-addressed bytes for every recorded asset version, stored once by sha256 and fsynced before the log line lands. Swept by <code>geumul gc</code> and ignored by default via <code>.geumul/.gitignore</code>.', format: 'sha256 raw blobs', git: 'Ignored by default', writer: 'geumul add · restore' },
     renders: { name: '.geumul/renders/', desc: 'Working PNG stills, 4-view contact sheets, variant comparisons and turntable GIFs emitted by <code>geumul render</code> for coding agents to read back.', format: 'PNG · WebP · GIF', git: 'Ignored by default', writer: 'geumul render' },
     studio:  { name: '.geumul/studio/', desc: 'Per-scene change logs (<code>&lt;scene&gt;.log.jsonl</code>) recording human and agent property changes so <code>geumul changes --since 10m</code> shows what moved.', format: 'JSON Lines', git: 'Ignored by default', writer: 'geumul set · studio' },
@@ -328,7 +328,7 @@
         v.textContent = d.tag;
         v.style.opacity = '0.6';
         btn.appendChild(v);
-        btn.setAttribute('aria-label', 'Download geumul ' + d.tag + ' for ' + app);
+        btn.setAttribute('aria-label', 'Download Geumul ' + d.tag + ' for ' + app);
         btn.hidden = false;
       });
       var others = Object.keys(APPS).filter(function (p) { return p !== app && d[APPS[p].has]; });
