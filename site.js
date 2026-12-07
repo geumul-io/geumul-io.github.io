@@ -241,21 +241,28 @@
   // ── WHAT THE AGENT SEES · WAKE / REF / INSPECT TABS ─────────────────────
   var AGENT_VIEWS = {
     wake: {
-      tag: 'Mycelium wake',
+      tag: 'mycelium-context block',
       html:
-        '<span class="at-dim">┌ @alex · in robotics</span>\n' +
+        '<span class="at-dim">┌ @alex · in robotics · 28853885</span>\n' +
         '<span class="at-dim">│</span> can the gripper fingers sit wider?\n' +
         '<span class="at-dim">│</span>\n' +
-        '<span class="at-dim">│</span> <span class="at-acc">↳ geumul:robotics/scene/arm</span> · change 12 · selected: wrist\n' +
-        '<span class="at-dim">│</span>   · pins: ① gripper · view from 0.9,0.7,1.1 to 0,0.34,0 at 35°\n' +
-        '<span class="at-dim">│ (agents: run geumul ref or geumul render on the line above)</span>\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">```mycelium-context</span>\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">ref:</span> geumul:robotics/scene/arm\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">label:</span> arm\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">url:</span> http://127.0.0.1:5180/a/robotics/scene/arm\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">change:</span> 12\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">selected:</span> wrist\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">pins:</span> ① gripper\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">view:</span> from 0.9,0.7,1.1 to 0,0.34,0 at 35°\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">agents:</span> run geumul ref on this ref, or on this message\'s id\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">```</span>\n' +
         '<span class="at-dim">│</span> <span class="at-jade">[[uploads/geumul-view.png]]</span>\n' +
         '<span class="at-dim">└</span>'
     },
     ref: {
-      tag: 'resolve the ↳ line',
+      tag: 'read by message id',
       html:
-        '<span class="at-dim">$</span> <span class="at-acc">geumul ref</span> "↳ geumul:robotics/scene/arm · change 12 · …"\n' +
+        '<span class="at-dim">$</span> <span class="at-acc">geumul ref</span> 28853885\n' +
         'scenes/arm.scene.json  · 1 objects · change 12 of 12\n' +
         'robot-arm   models/robot-arm.glb   <span class="at-jade">v3 by design</span> · "wider grip"\n' +
         'selected    wrist\n' +
