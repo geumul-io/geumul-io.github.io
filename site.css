@@ -344,7 +344,8 @@ em { font-style: normal; }
   margin-bottom: 24px;
 }
 .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.hero-meta-note { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-left: 4px; }
+.hero-meta-note { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-left: 4px; transition: color 0.18s; }
+a.hero-meta-note:hover { color: var(--accent); }
 
 /* Bottom hero dock: example commands */
 .hero-dock {
@@ -838,7 +839,12 @@ em { font-style: normal; }
   margin-bottom: 16px;
 }
 .cta-sub { font-size: 16px; line-height: 1.58; color: var(--ink-2); max-width: 34em; margin: 0 auto 26px; }
+.cta-cmd { text-align: left; margin-bottom: 22px; }
 .cta-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.app-dl[hidden], .app-platforms[hidden] { display: none; }
+.app-platforms { margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+.app-platforms a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+.app-platforms a:hover { color: var(--accent); }
 
 /* ── FOOTER ───────────────────────────────────────────────────────────── */
 .foot { background: var(--bg); border-top: 1px solid var(--line); padding: 28px 0 34px; }
