@@ -238,6 +238,59 @@
   });
   setWorkflow('loop');
 
+  // ── WHAT THE AGENT SEES · WAKE / REF / INSPECT TABS ─────────────────────
+  var AGENT_VIEWS = {
+    wake: {
+      tag: 'Mycelium wake',
+      html:
+        '<span class="at-dim">┌ @alex · in furniture-studio</span>\n' +
+        '<span class="at-dim">│</span> can the chair back go thinner?\n' +
+        '<span class="at-dim">│</span>\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">↳ geumul:furniture-studio/scene/kitchen</span> · change 12 · selected: chair\n' +
+        '<span class="at-dim">│</span>   · pins: ① upper back · view from 1.2,0.9,2 to 0,0.4,0 at 50°\n' +
+        '<span class="at-dim">│ (agents: run geumul ref or geumul render on the line above)</span>\n' +
+        '<span class="at-dim">│</span> <span class="at-jade">[[uploads/geumul-view.png]]</span>\n' +
+        '<span class="at-dim">└</span>'
+    },
+    ref: {
+      tag: 'resolve the ↳ line',
+      html:
+        '<span class="at-dim">$</span> <span class="at-acc">geumul ref</span> "↳ geumul:furniture-studio/scene/kitchen · change 12 · …"\n' +
+        'scenes/kitchen.scene.json  · 4 objects · change 12 of 12\n' +
+        'chair       models/chair.glb   <span class="at-jade">v4 by design</span> · "beveled seat, teal felt"\n' +
+        'selected    chair\n' +
+        'pins        ① upper back [0.4, 0.8, 0]\n' +
+        'view        from 1.2,0.9,2 to 0,0.4,0 at 50°\n' +
+        '<span class="at-dim">[geumul] ref · 4ms · furniture-studio/scene/kitchen</span>'
+    },
+    inspect: {
+      tag: 'geometry as text',
+      html:
+        '<span class="at-dim">$</span> <span class="at-acc">geumul inspect</span> models/chair.glb\n' +
+        'models/chair.glb  · glb · 0.48 × 0.92 × 0.48 m (w × h × d)\n' +
+        'triangles   592  · vertices 1,056  · 8 meshes\n' +
+        'materials   felt (roughness 0.90) · oak (roughness 0.60)\n' +
+        'clips       none\n' +
+        'warnings    <span class="at-jade">none</span>\n' +
+        '<span class="at-dim">[geumul] inspect · 3ms · chair.glb</span>'
+    }
+  };
+  var agentPre = $('#agent-pre code');
+  var agentTag = $('#agent-term-tag');
+  $$('[data-agent-tab]').forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var view = AGENT_VIEWS[tab.getAttribute('data-agent-tab')];
+      if (!view) return;
+      if (agentPre) agentPre.innerHTML = view.html;
+      if (agentTag) agentTag.textContent = view.tag;
+      $$('[data-agent-tab]').forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    });
+  });
+
   // ── INTERACTIVE ON-DISK FILE INSPECTOR ──────────────────────────────────
   var FILES = {
     scene:   { name: 'scenes/showroom.scene.json', desc: 'Plain JSON with comments describing objects, glTF PBR materials, directional/spot/point lights, environment and camera. Both <code>geumul set</code> and the live studio properties panel write back here without stripping comments.', format: 'JSONC (schema-checked)', git: 'Committed with project', writer: 'geumul set · studio · editor' },

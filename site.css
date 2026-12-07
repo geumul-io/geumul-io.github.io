@@ -465,7 +465,7 @@ a.hero-meta-note:hover { color: var(--accent); }
 .reveal.in { opacity: 1; transform: none; }
 
 /* Inline code */
-.beat-text code, .myc-point code, .spec-col code, .wb-detail p code, .insp-body code, .disk-pillars code {
+.beat-text code, .myc-point code, .agent-note code, .spec-col code, .wb-detail p code, .insp-body code, .disk-pillars code {
   font-family: var(--mono);
   font-size: 0.86em;
   color: var(--accent);
@@ -711,6 +711,93 @@ a.hero-meta-note:hover { color: var(--accent); }
 .myc-point h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 8px; }
 .myc-point p { font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 36em; }
 @media (max-width: 860px) { .myc-grid { grid-template-columns: 1fr; } }
+
+/* ── WHAT THE AGENT SEES · WAKE VIEW + TOOLKIT ────────────────────────── */
+.agent-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+.agent-term {
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.agent-term-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.agent-term-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.agent-pre {
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--code-bg);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--ink);
+  overflow-x: auto;
+  min-height: 214px;
+}
+.agent-pre code { font-family: inherit; font-size: inherit; color: inherit; background: none; padding: 0; }
+.at-dim  { color: var(--ink-3); }
+.at-acc  { color: var(--accent); }
+.at-jade { color: var(--jade); }
+.at-warn { color: var(--yellow); }
+
+.agent-notes { border-top: 1px solid var(--line-2); }
+.agent-note { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.agent-note h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 6px; }
+.agent-note p { font-size: 14.5px; line-height: 1.58; color: var(--ink-2); }
+
+.toolkit-heading {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.toolkit-strip h4 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.toolkit-cmds {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.toolkit-cmds code {
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 7px 10px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .agent-grid { grid-template-columns: 1fr; }
+}
 
 .disk-grid {
   display: grid;
