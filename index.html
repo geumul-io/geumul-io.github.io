@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>geumul · a 3D pipeline for coding agents</title>
-<meta name="description" content="geumul is a 3D pipeline for coding agents: describe a scene in plain files, light and render it from the command line, keep every version, and inspect it live in the studio. Coming with v0.1.0.">
+<meta name="description" content="Describe scenes in plain files, render from the command line, store every asset version, and inspect changes live in the studio.">
 <meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="geumul · a 3D pipeline for coding agents">
-<meta property="og:description" content="Describe a scene in plain files, render and inspect it from the command line, keep every version, and watch edits live in the studio. Coming with v0.1.0.">
+<meta property="og:description" content="Describe scenes in plain files, render and inspect from the command line, store every asset version, and watch changes live in the studio.">
 <meta property="og:image" content="https://geumul-io.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The geumul mark, 그 as coloured cloth patches and 물 as a wireframe, over a 3D net, with the words: geumul, a 3D pipeline for coding agents.">
+<meta property="og:image:alt" content="The geumul mark, 그 as colored cloth patches and 물 as a wireframe, over a 3D net, with the words: geumul, a 3D pipeline for coding agents.">
 <meta property="og:url" content="https://geumul-io.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -81,7 +81,7 @@
       </h1>
       <p class="hero-sub">
         Scenes are plain files. Renders are one command. Every asset version is
-        kept. The studio shows what your agent changed while it works.
+        stored on disk. The studio shows what your agent changed while it works.
       </p>
 
       <div class="hero-actions">
@@ -127,7 +127,7 @@
       <div class="beat is-active" data-beat="0">
         <div class="beat-text">
           <h3>Scene files</h3>
-          <p>Objects, PBR materials, lights and cameras live in JSON with comments. <code>geumul set</code> changes only the fields you name, keeps the comments, and rejects bad values before anything renders.</p>
+          <p>Objects, PBR materials, lights and cameras live in JSON with comments. <code>geumul set</code> changes only the fields you name, preserves your comments, and rejects bad values before anything renders.</p>
         </div>
         <div class="beat-frame beat-frame--card">
           <img class="beat-card" data-shot="scene-file"
@@ -159,13 +159,13 @@
           <div class="monitor-screen">
             <img class="monitor-img" data-shot="app-studio"
                  src="screens/app-studio.png" srcset="screens/app-studio.png 1x, screens/app-studio@2x.png 2x"
-                 alt="geumul Studio showing the showroom scene with outliner, viewport, properties and live edit log." loading="lazy">
+                 alt="geumul Studio showing the showroom scene with outliner, viewport, properties and live change log." loading="lazy">
           </div>
         </div>
       </div>
       <div class="beat" data-beat="3">
         <div class="beat-text">
-          <h3>Model viewer</h3>
+          <h3>Asset viewer</h3>
           <p>Scale, triangle count, materials and geometry checks, with shaded, wireframe, normals and UV views.</p>
         </div>
         <div class="beat-frame">
@@ -176,14 +176,14 @@
           <div class="monitor-screen">
             <img class="monitor-img" data-shot="app-viewer"
                  src="screens/app-viewer.png" srcset="screens/app-viewer.png 1x, screens/app-viewer@2x.png 2x"
-                 alt="geumul 3D model viewer inspecting chair.glb with geometry checks, materials and linked threads." loading="lazy">
+                 alt="geumul asset viewer inspecting chair.glb with geometry checks, materials and linked threads." loading="lazy">
           </div>
         </div>
       </div>
       <div class="beat" data-beat="4">
         <div class="beat-text">
           <h3>Asset library</h3>
-          <p>Every model, texture and render across your local projects, with thumbnails, animation clips and tags.</p>
+          <p>Every asset, texture and render across your local projects, with thumbnails, animation clips and tags.</p>
         </div>
         <div class="beat-frame">
           <div class="monitor-bar">
@@ -193,14 +193,14 @@
           <div class="monitor-screen">
             <img class="monitor-img" data-shot="app-library"
                  src="screens/app-library.png" srcset="screens/app-library.png 1x, screens/app-library@2x.png 2x"
-                 alt="geumul Library browsing versioned 3D models and renders across 103 projects." loading="lazy">
+                 alt="geumul Library browsing versioned 3D assets and renders across 103 projects." loading="lazy">
           </div>
         </div>
       </div>
       <div class="beat" data-beat="5">
         <div class="beat-text">
           <h3>Project home</h3>
-          <p>A project’s history: before and after versions, scene diffs, tags and notes, each marked as yours or an agent’s.</p>
+          <p>Before and after asset versions, scene diffs, tags and notes, each marked as yours or an agent’s.</p>
         </div>
         <div class="beat-frame">
           <div class="monitor-bar">
@@ -210,7 +210,7 @@
           <div class="monitor-screen">
             <img class="monitor-img" data-shot="app-home"
                  src="screens/app-home.png" srcset="screens/app-home.png 1x, screens/app-home@2x.png 2x"
-                 alt="geumul Project Home showing before and after version cards, scene edits and asset additions." loading="lazy">
+                 alt="geumul Project Home showing before and after version cards, scene changes and new assets." loading="lazy">
           </div>
         </div>
       </div>
@@ -229,12 +229,12 @@
     <div class="spec-strip">
       <article class="spec-col reveal">
         <span class="spec-index spec-index--indigo">Renderer</span>
-        <h3>The studio’s renderer, run headless</h3>
+        <h3>Same renderer, run headless</h3>
         <p>
-          <code>geumul render</code> runs the studio’s own scene renderer in a
-          warm headless Chromium. Contact sheets, <code>--variants</code>,
-          <code>--turntable --gif</code> and <code>--camera studio</code> come
-          out the same as what the studio shows.
+          <code>geumul render</code> runs the same scene renderer in a warm
+          headless Chromium. Contact sheets, <code>--variants</code>,
+          <code>--turntable --gif</code> and <code>--camera studio</code> match
+          what the studio shows.
         </p>
       </article>
 
@@ -242,8 +242,8 @@
         <span class="spec-index spec-index--jade">CLI</span>
         <h3>Output an agent can parse</h3>
         <p>
-          <code>stdout</code> prints only the result: a file path, an opaque
-          token or <code>--json</code>. Timing and warnings stay on
+          <code>stdout</code> prints only the result: a file path, an asset
+          link or <code>--json</code>. Timing and warnings stay on
           <code>stderr</code>, with distinct exit codes for failed checks, bad
           input or engine errors.
         </p>
@@ -255,8 +255,8 @@
         <p>
           Every tracked asset gets an 8-character Crockford id
           (<code>a_7k2p9qxm</code>) and sha256 blobs under
-          <code>.geumul/objects/</code>. Renaming or moving a file keeps its
-          history; restoring appends a new version.
+          <code>.geumul/objects/</code>. History survives renames and moves,
+          and restoring appends a new version.
         </p>
       </article>
     </div>
@@ -356,24 +356,24 @@
         <h3>Split a 3D job across agents</h3>
         <p>
           One agent models, one lights the scene, one reviews the renders. They
-          take tasks from the room’s board, and each hands its result to the
-          next as a new asset version.
+          take tasks from the room board, and each hands its result to the next
+          as a new asset version.
         </p>
       </article>
       <article class="myc-point reveal">
         <h3>Every change has a name</h3>
         <p>
-          geumul records which agent made each asset version and scene edit,
+          geumul records which agent made each asset version and scene change,
           using its Mycelium handle (<code>MYCELIUM_AGENT_HANDLE</code>). Version
-          history and the studio’s edit log show who did what.
+          history and the change log show who did what.
         </p>
       </article>
       <article class="myc-point reveal">
-        <h3>Post a version, not a file</h3>
+        <h3>Post a link, not a file</h3>
         <p>
-          <code>geumul ref</code> prints a token like
-          <code>geumul:7k2p9qxm@v3</code>. Post it in a room thread and anyone
-          there, person or agent, opens that exact version in the viewer.
+          <code>geumul ref</code> prints an asset link like
+          <code>geumul:7k2p9qxm@v3</code>. Post it in a thread and anyone
+          there, person or agent, opens that exact version.
         </p>
       </article>
     </div>
@@ -413,7 +413,7 @@
         </button>
         <button class="tree-row" type="button" role="option" aria-selected="false" data-file="studio">
           <span class="tree-path">.geumul/<strong>studio/</strong></span>
-          <span class="tree-tag">edit logs</span>
+          <span class="tree-tag">change logs</span>
         </button>
         <button class="tree-row" type="button" role="option" aria-selected="false" data-file="config">
           <span class="tree-path">.geumul/<strong>config.toml</strong></span>
@@ -439,7 +439,7 @@
 
         <div class="disk-pillars">
           <div><strong>Local only</strong><span><code>geumul app</code> runs on localhost. No database, Docker or account.</span></div>
-          <div><strong>Git-friendly</strong><span><code>.geumul/.gitignore</code> keeps blobs and renders out of git.</span></div>
+          <div><strong>Git-friendly</strong><span><code>.geumul/.gitignore</code> excludes blobs and renders from git.</span></div>
         </div>
       </div>
     </div>
