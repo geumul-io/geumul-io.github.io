@@ -476,7 +476,7 @@ a.hero-meta-note:hover { color: var(--accent); }
 
 /* ── STUDIO · the pinned walkthrough: a step's text on the left, its screen
  * on the right, one step per screen-height of scroll. ── */
-.story { position: relative; height: 640vh; }
+.story { position: relative; height: 740vh; }
 .story-sticky {
   position: sticky;
   top: 0;

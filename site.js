@@ -141,10 +141,10 @@
 
   // ── HERO CLI DOCK TABS ──────────────────────────────────────────────────
   var CLI_EXAMPLES = {
-    render:  { cmd: 'geumul render showroom --sheet' },
-    edit:    { cmd: 'geumul set showroom lights.key.intensity=4.5 objects.chair.rotate.1=20' },
-    inspect: { cmd: 'geumul inspect models/chair.glb' },
-    version: { cmd: 'geumul add models/chair.glb --tag hero --note "beveled seat, teal felt"' }
+    render: { cmd: 'geumul render showroom --sheet' },
+    edit:   { cmd: 'geumul set showroom lights.key.intensity=4.5 objects.chair.rotate.1=20' },
+    open:   { cmd: 'geumul open models/kitchen.usda' },
+    export: { cmd: 'geumul export showroom --usdz' }
   };
   var cliCode = $('[data-cli-code]');
   $$('.cli-tab').forEach(function (tab) {
@@ -164,7 +164,7 @@
   var WORKFLOWS = {
     loop: {
       title: 'Change, render, look',
-      desc: 'An agent edits lights or transforms in a scene file, renders a 4-view contact sheet, looks at the PNG, and adjusts.',
+      desc: 'An agent changes lights or transforms in a .scene.usda stage, renders a 4-view contact sheet, looks at the PNG and adjusts.',
       cmd: 'geumul set showroom lights.key.intensity=4.5 && geumul render showroom --sheet',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
@@ -173,24 +173,24 @@
         '<path class="wb-pulse" d="M124 76 H212"/>' +
         '<path class="wb-pulse wb-pulse--2" d="M308 76 H396"/>' +
         '<path class="wb-pulse wb-pulse--3" d="M436 100 C436 144, 84 144, 84 100"/>' +
-        '<rect x="44" y="52" width="80" height="48" rx="6" fill="#3d63b8"/><text x="84" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">scene.json</text>' +
+        '<rect x="44" y="52" width="80" height="48" rx="6" fill="#3d63b8"/><text x="84" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">scene.usda</text>' +
         '<rect x="212" y="52" width="96" height="48" rx="6" fill="#096a7b"/><text x="260" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">render PNG</text>' +
         '<rect x="396" y="52" width="80" height="48" rx="6" fill="#4c9a7a"/><text x="436" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">agent</text>' +
         '<text x="260" y="156" fill="currentColor" fill-opacity="0.58" font-family="Geist Mono,monospace" font-size="11" text-anchor="middle">geumul set → render --sheet → inspect → refine</text>'
     },
-    lookdev: {
-      title: 'Lookdev & variants',
-      desc: 'Render material or lighting variants side by side with --variants, or an 8-frame turntable GIF with --turntable --gif.',
-      cmd: 'geumul render logo --variants && geumul render logo --turntable 8 --gif',
+    usd: {
+      title: 'Open & export USD',
+      desc: 'Open a Blender .usda stage without touching the original file, light and inspect it in Geumul, then package a complete .usdz for other tools.',
+      cmd: 'geumul open models/kitchen.usda && geumul export kitchen --usdz',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
         '<rect width="520" height="180" fill="url(#wbg)"/>' +
-        '<path class="wb-edge" d="M138 90 L310 38 M138 90 H310 M138 90 L310 142"/>' +
-        '<path class="wb-pulse" d="M138 90 L310 38"/><path class="wb-pulse wb-pulse--2" d="M138 90 H310"/><path class="wb-pulse wb-pulse--3" d="M138 90 L310 142"/>' +
-        '<rect x="48" y="66" width="90" height="48" rx="6" fill="#3d63b8"/><text x="93" y="94" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">logo.scene</text>' +
-        '<rect x="310" y="20" width="146" height="36" rx="6" fill="#c9921a"/><text x="383" y="42" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">variant: warm</text>' +
-        '<rect x="310" y="72" width="146" height="36" rx="6" fill="#d4553f"/><text x="383" y="94" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">variant: clay</text>' +
-        '<rect x="310" y="124" width="146" height="36" rx="6" fill="#4c9a7a"/><text x="383" y="146" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">turntable.gif</text>'
+        '<path class="wb-edge" d="M144 84 H208 M316 84 H376"/>' +
+        '<path class="wb-pulse" d="M144 84 H208"/><path class="wb-pulse wb-pulse--2" d="M316 84 H376"/>' +
+        '<rect x="36" y="56" width="108" height="56" rx="6" fill="#c9921a"/><text x="90" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">kitchen.usda</text><text x="90" y="99" fill="#fef3d6" font-family="Geist Mono,monospace" font-size="9.5" text-anchor="middle">untouched</text>' +
+        '<rect x="208" y="48" width="108" height="72" rx="6" fill="#3d63b8"/><text x="262" y="81" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">Geumul</text><text x="262" y="99" fill="#dce6ff" font-family="Geist Mono,monospace" font-size="10" text-anchor="middle">set · studio</text>' +
+        '<rect x="376" y="56" width="108" height="56" rx="6" fill="#4c9a7a"/><text x="430" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">kitchen.usdz</text><text x="430" y="99" fill="#daf5ea" font-family="Geist Mono,monospace" font-size="9.5" text-anchor="middle">opens in Blender</text>' +
+        '<text x="260" y="156" fill="currentColor" fill-opacity="0.58" font-family="Geist Mono,monospace" font-size="11" text-anchor="middle">geumul open → light &amp; inspect → export --usdz</text>'
     },
     pair: {
       title: 'Live studio pair',
@@ -293,12 +293,13 @@
 
   // ── INTERACTIVE ON-DISK FILE INSPECTOR ──────────────────────────────────
   var FILES = {
-    scene:   { name: 'scenes/showroom.scene.json', desc: 'Plain JSON with comments describing objects, glTF PBR materials, directional/spot/point lights, environment and camera. Both <code>geumul set</code> and the live studio properties panel write back here without stripping comments.', format: 'JSONC (schema-checked)', git: 'Committed with project', writer: 'geumul set · studio · editor' },
-    model:   { name: 'models/chair.glb', desc: 'Your working 3D asset on disk. Any changes made outside geumul show as <em>changed on disk</em> until <code>geumul add</code> snapshots the next version. Nothing is versioned without you asking.', format: 'GLB / glTF / OBJ / FBX / USDZ', git: 'Working file', writer: 'your 3D tools · agents' },
+    scene:   { name: 'scenes/showroom.scene.usda', desc: 'Entry OpenUSD layer holding <code>variant</code> and <code>shot</code> variant sets and referencing <code>scenes/showroom/base.usda</code>. Composed with Pixar’s <code>usd-core</code> so values and shot keys edited in other USD tools read back cleanly.', format: 'OpenUSD ASCII (.usda)', git: 'Committed with project', writer: 'geumul set · shot · studio' },
+    base:    { name: 'scenes/showroom/base.usda', desc: 'Base OpenUSD stage with objects, <code>UsdPreviewSurface</code> materials, directional/spot/point lights, environment and camera. Both <code>geumul set</code> and the live studio properties panel write back here.', format: 'OpenUSD ASCII (.usda)', git: 'Committed with project', writer: 'geumul set · studio · USD tools' },
+    model:   { name: 'models/chair.glb', desc: 'Your working 3D asset on disk. Any changes made outside Geumul show as <em>changed on disk</em> until <code>geumul add</code> snapshots the next version. Nothing is versioned without you asking.', format: 'GLB / glTF / USD / STL / OBJ / FBX', git: 'Working file', writer: 'your 3D tools · agents' },
     log:     { name: '.geumul/assets.jsonl', desc: 'Append-only event log recording every add, version, tag, rename, move and restore with timestamp, author (<code>agent:&lt;name&gt;</code> or user) and commit note. Diffable and small enough to commit.', format: 'JSON Lines (append-only)', git: 'Committed with project', writer: 'geumul server / CLI lock' },
     objects: { name: '.geumul/objects/', desc: 'Content-addressed bytes for every recorded asset version, stored once by sha256 and fsynced before the log line lands. Swept by <code>geumul gc</code> and ignored by default via <code>.geumul/.gitignore</code>.', format: 'sha256 raw blobs', git: 'Ignored by default', writer: 'geumul add · restore' },
-    renders: { name: '.geumul/renders/', desc: 'Working PNG stills, 4-view contact sheets, variant comparisons and turntable GIFs emitted by <code>geumul render</code> for coding agents to read back.', format: 'PNG · WebP · GIF', git: 'Ignored by default', writer: 'geumul render' },
-    studio:  { name: '.geumul/studio/', desc: 'Per-scene change logs (<code>&lt;scene&gt;.log.jsonl</code>) recording human and agent property changes so <code>geumul changes --since 10m</code> shows what moved.', format: 'JSON Lines', git: 'Ignored by default', writer: 'geumul set · studio' },
+    renders: { name: '.geumul/renders/', desc: 'Working PNG stills, 4-view contact sheets, variant comparisons, shot key sheets and turntable GIFs emitted by <code>geumul render</code> for coding agents to read back.', format: 'PNG · WebP · GIF · MP4', git: 'Ignored by default', writer: 'geumul render' },
+    studio:  { name: '.geumul/studio/', desc: 'Per-scene change logs (<code>&lt;scene&gt;.log.jsonl</code>) recording human and agent property changes so <code>geumul changes --since 10m</code> shows what moved, plus legacy 0.1.3 JSON backups after conversion.', format: 'JSON Lines', git: 'Ignored by default', writer: 'geumul set · studio' },
     config:  { name: '.geumul/config.toml', desc: 'Project-level settings in TOML (user name, server URL, optional Mycelium room link) that override <code>~/.geumul/config.toml</code>.', format: 'TOML', git: 'Committed with project', writer: 'geumul config set' }
   };
   $$('[data-file]').forEach(function (row) {
