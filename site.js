@@ -303,7 +303,7 @@
     scene:   { name: 'scenes/showroom.scene.usda', desc: 'Entry OpenUSD layer holding <code>variant</code> and <code>shot</code> variant sets and referencing <code>scenes/showroom/base.usda</code>. Composed with Pixar’s <code>usd-core</code> so values and shot keys edited in other USD tools read back cleanly.', format: 'OpenUSD ASCII (.usda)', git: 'Committed with project', writer: 'geumul set · shot · studio' },
     base:    { name: 'scenes/showroom/base.usda', desc: 'Base OpenUSD stage with objects, <code>UsdPreviewSurface</code> materials, directional/spot/point lights, environment and camera. Both <code>geumul set</code> and the live studio properties panel write back here.', format: 'OpenUSD ASCII (.usda)', git: 'Committed with project', writer: 'geumul set · studio · USD tools' },
     model:   { name: 'models/chair.glb', desc: 'Your working 3D asset on disk. Any changes made outside Geumul show as <em>changed on disk</em> until <code>geumul add</code> snapshots the next version. Nothing is versioned without you asking.', format: 'GLB / glTF / USD / STL / OBJ / FBX', git: 'Working file', writer: 'your 3D tools · agents' },
-    log:     { name: '.geumul/assets.jsonl', desc: 'Append-only event log recording every add, version, tag, rename, move and restore with timestamp, author (<code>agent:&lt;name&gt;</code> or user) and commit note. Diffable and small enough to commit.', format: 'JSON Lines (append-only)', git: 'Committed with project', writer: 'geumul server / CLI lock' },
+    log:     { name: '.geumul/assets.jsonl', desc: 'Append-only event log recording every add, version, tag, rename, move and restore with timestamp, author (<code>agent:&lt;name&gt;</code> or user) and commit note. Diffable and small enough to commit.', format: 'JSON Lines (append-only)', git: 'Committed with project', writer: 'Geumul server / CLI lock' },
     objects: { name: '.geumul/objects/', desc: 'Content-addressed bytes for every recorded asset version, stored once by sha256 and fsynced before the log line lands. Swept by <code>geumul gc</code> and ignored by default via <code>.geumul/.gitignore</code>.', format: 'sha256 raw blobs', git: 'Ignored by default', writer: 'geumul add · restore' },
     renders: { name: '.geumul/renders/', desc: 'Working PNG stills, 4-view contact sheets, variant comparisons, shot key sheets and turntable GIFs emitted by <code>geumul render</code> for coding agents to read back.', format: 'PNG · WebP · GIF · MP4', git: 'Ignored by default', writer: 'geumul render' },
     studio:  { name: '.geumul/studio/', desc: 'Per-scene change logs (<code>&lt;scene&gt;.log.jsonl</code>) recording human and agent property changes so <code>geumul changes --since 10m</code> shows what moved, plus legacy 0.1.3 JSON backups after conversion.', format: 'JSON Lines', git: 'Ignored by default', writer: 'geumul set · studio' },
@@ -389,7 +389,7 @@
         v.textContent = d.tag;
         v.style.opacity = '0.6';
         btn.appendChild(v);
-        btn.setAttribute('aria-label', 'Download geumul ' + d.tag + ' for ' + app);
+        btn.setAttribute('aria-label', 'Download Geumul ' + d.tag + ' for ' + app);
         btn.hidden = false;
       });
       var others = Object.keys(APPS).filter(function (p) { return p !== app && d[APPS[p].has]; });
