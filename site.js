@@ -144,7 +144,7 @@
     render: { cmd: 'geumul render showroom --sheet' },
     edit:   { cmd: 'geumul set showroom lights.key.intensity=4.5 objects.chair.rotate.1=20' },
     open:   { cmd: 'geumul open models/kitchen.usda' },
-    export: { cmd: 'geumul export showroom --usdz' }
+    export: { cmd: 'geumul export showroom --format glb' }
   };
   var cliCode = $('[data-cli-code]');
   $$('.cli-tab').forEach(function (tab) {
@@ -179,9 +179,9 @@
         '<text x="260" y="156" fill="currentColor" fill-opacity="0.58" font-family="Geist Mono,monospace" font-size="11" text-anchor="middle">geumul set → render --sheet → inspect → refine</text>'
     },
     usd: {
-      title: 'Open & export USD',
-      desc: 'Open a Blender .usda stage without touching the original file, light and inspect it in Geumul, then package a complete .usdz for other tools.',
-      cmd: 'geumul open models/kitchen.usda && geumul export kitchen --usdz',
+      title: 'Open & export scenes',
+      desc: 'Open a Blender .usda stage without touching the original file, light and inspect it in Geumul, then export the whole scene as GLB, USDZ or one flattened USD with groups, ids and meta intact.',
+      cmd: 'geumul open models/kitchen.usda && geumul export kitchen --format glb',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
         '<rect width="520" height="180" fill="url(#wbg)"/>' +
@@ -189,8 +189,8 @@
         '<path class="wb-pulse" d="M144 84 H208"/><path class="wb-pulse wb-pulse--2" d="M316 84 H376"/>' +
         '<rect x="36" y="56" width="108" height="56" rx="6" fill="#a75228"/><text x="90" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">kitchen.usda</text><text x="90" y="99" fill="#fae4da" font-family="Geist Mono,monospace" font-size="9.5" text-anchor="middle">untouched</text>' +
         '<rect x="208" y="48" width="108" height="72" rx="6" fill="#33437a"/><text x="262" y="81" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">Geumul</text><text x="262" y="99" fill="#dde3f5" font-family="Geist Mono,monospace" font-size="10" text-anchor="middle">set · studio</text>' +
-        '<rect x="376" y="56" width="108" height="56" rx="6" fill="#5b7145"/><text x="430" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">kitchen.usdz</text><text x="430" y="99" fill="#e6f0dc" font-family="Geist Mono,monospace" font-size="9.5" text-anchor="middle">opens in Blender</text>' +
-        '<text x="260" y="156" fill="currentColor" fill-opacity="0.58" font-family="Geist Mono,monospace" font-size="11" text-anchor="middle">geumul open → light &amp; inspect → export --usdz</text>'
+        '<rect x="370" y="56" width="122" height="56" rx="6" fill="#5b7145"/><text x="431" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="10.5" text-anchor="middle">glb · usdz · usd</text><text x="431" y="99" fill="#e6f0dc" font-family="Geist Mono,monospace" font-size="9.5" text-anchor="middle">groups, ids, meta</text>' +
+        '<text x="260" y="156" fill="currentColor" fill-opacity="0.58" font-family="Geist Mono,monospace" font-size="11" text-anchor="middle">geumul open → light &amp; inspect → export --format glb|usdz|usd</text>'
     },
     pair: {
       title: 'Live studio pair',
@@ -263,7 +263,7 @@
       tag: 'read by message id',
       html:
         '<span class="at-dim">$</span> <span class="at-acc">geumul ref</span> 28853885\n' +
-        'scenes/arm.scene.json  · 1 objects · change 12 of 12\n' +
+        'scenes/arm.scene.usda  · 1 objects · change 12 of 12\n' +
         'robot-arm   models/robot-arm.glb   <span class="at-jade">v3 by design</span> · "wider grip"\n' +
         'selected    wrist\n' +
         'pins        ① gripper [0, 0.62, -0.54]\n' +
@@ -274,7 +274,7 @@
       tag: 'geometry as text',
       html:
         '<span class="at-dim">$</span> <span class="at-acc">geumul inspect</span> arm\n' +
-        'scenes/arm.scene.json  · geumul scene · m · 1 objects · 1 lights\n' +
+        'scenes/arm.scene.usda  · geumul scene · m · 1 objects · 1 lights\n' +
         'size        0.32 × 0.68 × 0.74 m  (w × h × d)\n' +
         'triangles   900  · clips: Idle, Wave, Pick\n' +
         'materials   grip · steel · arm paint · base\n' +
