@@ -143,18 +143,18 @@
       <div class="beat" data-beat="1">
         <div class="beat-text">
           <h3>The command line</h3>
-          <p><code>set</code>, <code>render --sheet</code>, <code>shot</code>, <code>open</code>, <code>export --usdz</code> and <code>add</code>. Each prints only a file path, an asset link or text an agent can read directly.</p>
+          <p><code>set</code>, <code>render --sheet</code>, <code>shot</code>, <code>open</code>, <code>export --format glb|usdz|usd</code> and <code>add</code>. Each prints only a file path, an asset link or text an agent can read directly.</p>
         </div>
         <div class="beat-frame beat-frame--card">
           <img class="beat-card" data-shot="cli-loop"
                  src="screens/cli-loop.png" srcset="screens/cli-loop.png 1x, screens/cli-loop@2x.png 2x"
-                 alt="Terminal showing geumul set, render --sheet, open, export --usdz and add." loading="lazy">
+                 alt="Terminal showing geumul set, render --sheet, open, export --format glb and add." loading="lazy">
         </div>
       </div>
       <div class="beat" data-beat="2">
         <div class="beat-text">
           <h3>The studio &amp; shots</h3>
-          <p>The studio watches open stages and plays keyed shots on a timeline. Agent saves appear without moving your camera, and changes made in the UI write back to <code>base.usda</code>.</p>
+          <p>The studio watches open stages, plays keyed shots on a timeline, and hides side columns (Outliner, Properties, History, Threads) to icon strips with <code>\</code>. Agent saves appear without moving your camera, and changes made in the UI write back to <code>base.usda</code>.</p>
         </div>
         <div class="beat-frame">
           <div class="monitor-bar">
@@ -164,14 +164,14 @@
           <div class="monitor-screen">
             <img class="monitor-img" data-shot="app-studio"
                  src="screens/app-studio.png" srcset="screens/app-studio.png 1x, screens/app-studio@2x.png 2x"
-                 alt="Geumul Studio showing the showroom scene with outliner, viewport, properties and live change log." loading="lazy">
+                 alt="Geumul Studio showing the showroom scene with outliner, viewport, properties, History tab and foldable side columns." loading="lazy">
           </div>
         </div>
       </div>
       <div class="beat" data-beat="3">
         <div class="beat-text">
-          <h3>Opens in Blender</h3>
-          <p><code>geumul export showroom --usdz</code> bundles models, materials, lighting, camera framing and baked shots into one <code>.usdz</code> that opens in Blender with matching framing and colors.</p>
+          <h3>Opens in Blender &amp; game engines</h3>
+          <p><code>geumul export showroom --format glb|usdz|usd</code> exports whole scenes with groups, object ids and <code>meta</code> intact: GLB straight from the studio scene without Blender, USDZ for Blender and Apple, or one flattened USD layer.</p>
         </div>
         <div class="beat-frame beat-frame--card">
           <img class="beat-card" data-shot="usd-blender"
@@ -199,7 +199,7 @@
       <div class="beat" data-beat="5">
         <div class="beat-text">
           <h3>Asset library</h3>
-          <p>Every asset, texture and render across your local projects, organized in your project’s real folders with thumbnails, animation clips and tags.</p>
+          <p>Every asset, texture and render across your local projects, organized in your project’s real folders with side columns that tuck to icon strips, thumbnails, animation clips and tags.</p>
         </div>
         <div class="beat-frame">
           <div class="monitor-bar">
@@ -251,9 +251,11 @@
           <code>usd-core</code>. <code>geumul open</code> wraps stages from
           Blender, Omniverse or other USD tools without changing their files and
           shows them in the studio without Blender, reloading live when
-          referenced files or textures change. <code>geumul export --usdz</code>
-          packages scenes for external tools (using optional Blender for
-          GLB-to-USDZ and FBX conversion).
+          referenced files or textures change.
+          <code>geumul export --format glb|usdz|usd</code> writes whole scenes
+          with groups, ids and <code>meta</code> intact: GLB straight from the
+          studio scene without Blender, or USDZ and flattened USD for Blender
+          and USD pipelines.
         </p>
       </article>
 
@@ -307,8 +309,8 @@
         <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="usd">
           <span class="wb-dot wb-dot--yellow" aria-hidden="true"></span>
           <div>
-            <strong>Open &amp; export USD</strong>
-            <span>Wrap an external stage, package a .usdz</span>
+            <strong>Open &amp; export scenes</strong>
+            <span>Wrap an external stage, export GLB, USDZ or USD</span>
           </div>
         </button>
 
@@ -488,7 +490,7 @@
         </div>
         <img class="agent-shot-img" data-shot="agent-render"
              src="screens/agent-render.png" srcset="screens/agent-render.png 1x, screens/agent-render@2x.png 2x"
-             alt="Working render of arm.scene.json returned to the agent, showing the robot arm on a floor grid with a Y-up axis triad, 0.2 m scale bar, and bottom metrics strip: 0.32 x 0.68 x 0.74 m, 900 tris, iso, preview." loading="lazy">
+             alt="Working render of arm.scene.usda returned to the agent, showing the robot arm on a floor grid with a Y-up axis triad, 0.2 m scale bar, and bottom metrics strip: 0.32 x 0.68 x 0.74 m, 900 tris, iso, preview." loading="lazy">
       </figure>
     </div>
 

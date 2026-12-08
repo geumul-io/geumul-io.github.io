@@ -144,7 +144,7 @@
     render: { cmd: 'geumul render showroom --sheet' },
     edit:   { cmd: 'geumul set showroom lights.key.intensity=4.5 objects.chair.rotate.1=20' },
     open:   { cmd: 'geumul open models/kitchen.usda' },
-    export: { cmd: 'geumul export showroom --usdz' }
+    export: { cmd: 'geumul export showroom --format glb' }
   };
   var cliCode = $('[data-cli-code]');
   $$('.cli-tab').forEach(function (tab) {
@@ -173,24 +173,24 @@
         '<path class="wb-pulse" d="M124 76 H212"/>' +
         '<path class="wb-pulse wb-pulse--2" d="M308 76 H396"/>' +
         '<path class="wb-pulse wb-pulse--3" d="M436 100 C436 144, 84 144, 84 100"/>' +
-        '<rect x="44" y="52" width="80" height="48" rx="6" fill="#3d63b8"/><text x="84" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">scene.usda</text>' +
+        '<rect x="44" y="52" width="80" height="48" rx="6" fill="#33437a"/><text x="84" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">scene.usda</text>' +
         '<rect x="212" y="52" width="96" height="48" rx="6" fill="#096a7b"/><text x="260" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">render PNG</text>' +
-        '<rect x="396" y="52" width="80" height="48" rx="6" fill="#4c9a7a"/><text x="436" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">agent</text>' +
+        '<rect x="396" y="52" width="80" height="48" rx="6" fill="#5b7145"/><text x="436" y="80" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">agent</text>' +
         '<text x="260" y="156" fill="currentColor" fill-opacity="0.58" font-family="Geist Mono,monospace" font-size="11" text-anchor="middle">geumul set → render --sheet → inspect → refine</text>'
     },
     usd: {
-      title: 'Open & export USD',
-      desc: 'Open a Blender .usda stage without touching the original file, light and inspect it in Geumul, then package a complete .usdz for other tools.',
-      cmd: 'geumul open models/kitchen.usda && geumul export kitchen --usdz',
+      title: 'Open & export scenes',
+      desc: 'Open a Blender .usda stage without touching the original file, light and inspect it in Geumul, then export the whole scene as GLB, USDZ or one flattened USD with groups, ids and meta intact.',
+      cmd: 'geumul open models/kitchen.usda && geumul export kitchen --format glb',
       svg:
         '<defs><pattern id="wbg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0L0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.08" stroke-width="0.7"/></pattern></defs>' +
         '<rect width="520" height="180" fill="url(#wbg)"/>' +
         '<path class="wb-edge" d="M144 84 H208 M316 84 H376"/>' +
         '<path class="wb-pulse" d="M144 84 H208"/><path class="wb-pulse wb-pulse--2" d="M316 84 H376"/>' +
-        '<rect x="36" y="56" width="108" height="56" rx="6" fill="#c9921a"/><text x="90" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">kitchen.usda</text><text x="90" y="99" fill="#fef3d6" font-family="Geist Mono,monospace" font-size="9.5" text-anchor="middle">untouched</text>' +
-        '<rect x="208" y="48" width="108" height="72" rx="6" fill="#3d63b8"/><text x="262" y="81" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">Geumul</text><text x="262" y="99" fill="#dce6ff" font-family="Geist Mono,monospace" font-size="10" text-anchor="middle">set · studio</text>' +
-        '<rect x="376" y="56" width="108" height="56" rx="6" fill="#4c9a7a"/><text x="430" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">kitchen.usdz</text><text x="430" y="99" fill="#daf5ea" font-family="Geist Mono,monospace" font-size="9.5" text-anchor="middle">opens in Blender</text>' +
-        '<text x="260" y="156" fill="currentColor" fill-opacity="0.58" font-family="Geist Mono,monospace" font-size="11" text-anchor="middle">geumul open → light &amp; inspect → export --usdz</text>'
+        '<rect x="36" y="56" width="108" height="56" rx="6" fill="#a75228"/><text x="90" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="11.5" text-anchor="middle">kitchen.usda</text><text x="90" y="99" fill="#fae4da" font-family="Geist Mono,monospace" font-size="9.5" text-anchor="middle">untouched</text>' +
+        '<rect x="208" y="48" width="108" height="72" rx="6" fill="#33437a"/><text x="262" y="81" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">Geumul</text><text x="262" y="99" fill="#dde3f5" font-family="Geist Mono,monospace" font-size="10" text-anchor="middle">set · studio</text>' +
+        '<rect x="370" y="56" width="122" height="56" rx="6" fill="#5b7145"/><text x="431" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="10.5" text-anchor="middle">glb · usdz · usd</text><text x="431" y="99" fill="#e6f0dc" font-family="Geist Mono,monospace" font-size="9.5" text-anchor="middle">groups, ids, meta</text>' +
+        '<text x="260" y="156" fill="currentColor" fill-opacity="0.58" font-family="Geist Mono,monospace" font-size="11" text-anchor="middle">geumul open → light &amp; inspect → export --format glb|usdz|usd</text>'
     },
     pair: {
       title: 'Live studio pair',
@@ -201,9 +201,9 @@
         '<rect width="520" height="180" fill="url(#wbg)"/>' +
         '<path class="wb-edge" d="M136 84 H384"/>' +
         '<path class="wb-pulse" d="M136 84 H384"/><path class="wb-pulse wb-pulse--2" d="M384 84 H136"/>' +
-        '<rect x="46" y="58" width="90" height="52" rx="6" fill="#3d63b8"/><text x="91" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">you · app</text>' +
+        '<rect x="46" y="58" width="90" height="52" rx="6" fill="#33437a"/><text x="91" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">you · app</text>' +
         '<rect x="206" y="48" width="108" height="72" rx="6" fill="#096a7b"/><text x="260" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">live studio</text><text x="260" y="100" fill="#d7f7fa" font-family="Geist Mono,monospace" font-size="10" text-anchor="middle">same file</text>' +
-        '<rect x="384" y="58" width="90" height="52" rx="6" fill="#c9921a"/><text x="429" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">agent CLI</text>'
+        '<rect x="384" y="58" width="90" height="52" rx="6" fill="#a75228"/><text x="429" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">agent CLI</text>'
     },
     versions: {
       title: 'Asset versions',
@@ -214,8 +214,8 @@
         '<rect width="520" height="180" fill="url(#wbg)"/>' +
         '<path class="wb-edge" d="M120 84 H210 M290 84 H374"/>' +
         '<path class="wb-pulse" d="M120 84 H210"/><path class="wb-pulse wb-pulse--3" d="M290 84 H374"/>' +
-        '<rect x="44" y="58" width="76" height="52" rx="6" fill="#3d63b8" fill-opacity="0.6"/><text x="82" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v1</text>' +
-        '<rect x="210" y="58" width="80" height="52" rx="6" fill="#4c9a7a" fill-opacity="0.82"/><text x="250" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v2</text>' +
+        '<rect x="44" y="58" width="76" height="52" rx="6" fill="#33437a"/><text x="82" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v1</text>' +
+        '<rect x="210" y="58" width="80" height="52" rx="6" fill="#5b7145"/><text x="250" y="88" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v2</text>' +
         '<rect x="374" y="52" width="102" height="64" rx="6" fill="#096a7b"/><text x="425" y="82" fill="#fff" font-family="Geist Mono,monospace" font-size="12" text-anchor="middle">v3 · hero</text><text x="425" y="100" fill="#d7f7fa" font-family="Geist Mono,monospace" font-size="10" text-anchor="middle">sha256</text>'
     }
   };
@@ -263,7 +263,7 @@
       tag: 'read by message id',
       html:
         '<span class="at-dim">$</span> <span class="at-acc">geumul ref</span> 28853885\n' +
-        'scenes/arm.scene.json  · 1 objects · change 12 of 12\n' +
+        'scenes/arm.scene.usda  · 1 objects · change 12 of 12\n' +
         'robot-arm   models/robot-arm.glb   <span class="at-jade">v3 by design</span> · "wider grip"\n' +
         'selected    wrist\n' +
         'pins        ① gripper [0, 0.62, -0.54]\n' +
@@ -274,7 +274,7 @@
       tag: 'geometry as text',
       html:
         '<span class="at-dim">$</span> <span class="at-acc">geumul inspect</span> arm\n' +
-        'scenes/arm.scene.json  · geumul scene · m · 1 objects · 1 lights\n' +
+        'scenes/arm.scene.usda  · geumul scene · m · 1 objects · 1 lights\n' +
         'size        0.32 × 0.68 × 0.74 m  (w × h × d)\n' +
         'triangles   900  · clips: Idle, Wave, Pick\n' +
         'materials   grip · steel · arm paint · base\n' +

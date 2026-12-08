@@ -31,13 +31,23 @@
     return;
   }
 
-  var PAL = {
-    indigo: [0.239, 0.388, 0.722],
-    red:    [0.831, 0.333, 0.247],
-    yellow: [0.910, 0.725, 0.247],
-    jade:   [0.298, 0.604, 0.478],
-    cyan:   [0.361, 0.780, 0.824],
-    knotDk: [0.09, 0.11, 0.14]
+  var _isLt = document.documentElement.getAttribute('data-theme') === 'light' ||
+    (document.documentElement.getAttribute('data-theme') !== 'dark' &&
+     window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  var PAL = _isLt ? {
+    indigo: [0.200, 0.263, 0.478], // #33437a indigo
+    red:    [0.769, 0.376, 0.184], // #c4602f persimmon
+    yellow: [0.851, 0.541, 0.608], // #d98a9b safflower
+    jade:   [0.435, 0.541, 0.333], // #6f8a55 moss
+    cyan:   [0.035, 0.416, 0.482], // #096a7b teal accent
+    knotDk: [0.086, 0.094, 0.114]  // #16181d ink
+  } : {
+    indigo: [0.506, 0.576, 0.839], // #8193d6 indigo (dark)
+    red:    [0.878, 0.514, 0.337], // #e08356 persimmon (dark)
+    yellow: [0.910, 0.651, 0.706], // #e8a6b4 safflower (dark)
+    jade:   [0.608, 0.710, 0.494], // #9bb57e moss (dark)
+    cyan:   [0.361, 0.780, 0.824], // #5cc7d2 teal accent
+    knotDk: [0.086, 0.094, 0.114]
   };
 
   function compile(type, src) {
@@ -84,13 +94,13 @@
       '  dField = mix(dField, dTop, smoothstep(0.48, 1.0, q.y));',
       '  vec3 dNight = vec3(0.047, 0.055, 0.067);',
       '  vec3 darkCol = mix(dField, dNight, uDusk);',
-      '  // Dual studio lights: warm ochre key + cool teal-indigo rim behind sculpture',
+      '  // Dual studio lights: warm persimmon key + cool teal-indigo rim behind sculpture',
       '  vec2 asp = vec2(uRes.x / max(uRes.y, 1.0), 1.0);',
       '  vec2 d = (q - uFocus) * asp;',
       '  float r2 = dot(d, d);',
       '  darkCol += vec3(0.11, 0.24, 0.30) * exp(-r2 * 2.8) * mix(0.55, 0.14, uDusk);',
       '  vec2 dKey = (q - (uFocus + vec2(-0.18, 0.14))) * asp;',
-      '  darkCol += vec3(0.28, 0.20, 0.08) * exp(-dot(dKey, dKey) * 4.2) * mix(0.36, 0.06, uDusk);',
+      '  darkCol += vec3(0.24, 0.14, 0.12) * exp(-dot(dKey, dKey) * 4.2) * mix(0.36, 0.06, uDusk);',
       '  // Light: warm architectural rag paper -> crisp white (#ffffff)',
       '  vec3 lTop = vec3(0.945, 0.941, 0.922);',
       '  vec3 lMid = vec3(0.965, 0.961, 0.946);',
