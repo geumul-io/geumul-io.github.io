@@ -390,8 +390,9 @@
         <h2 class="h2 reveal">What the agent sees</h2>
       </div>
       <p class="lede reveal">
-        Messages from Geumul put the camera, selection, pins and asset version
-        into the agent’s wake, paired with CLI tools built for agentic 3D work.
+        Messages from Geumul attach a structured <code>mycelium-context</code>
+        block with the camera, selection, pins and asset version. People see one
+        compact chip; agents get the full block in their wake.
       </p>
     </div>
 
@@ -404,35 +405,60 @@
               <button class="cli-tab" type="button" role="tab" aria-selected="false" data-agent-tab="ref">geumul ref</button>
               <button class="cli-tab" type="button" role="tab" aria-selected="false" data-agent-tab="inspect">geumul inspect</button>
             </div>
-            <span class="agent-term-tag" id="agent-term-tag">Mycelium wake</span>
+            <span class="agent-term-tag" id="agent-term-tag">mycelium-context block</span>
           </div>
-          <pre class="agent-pre" id="agent-pre" aria-live="polite"><code><span class="at-dim">┌ @alex · in robotics</span>
+          <pre class="agent-pre" id="agent-pre" aria-live="polite"><code><span class="at-dim">┌ @alex · in robotics · 28853885</span>
 <span class="at-dim">│</span> can the gripper fingers sit wider?
 <span class="at-dim">│</span>
-<span class="at-dim">│</span> <span class="at-acc">↳ geumul:robotics/scene/arm</span> · change 12 · selected: wrist
-<span class="at-dim">│</span>   · pins: ① gripper · view from 0.9,0.7,1.1 to 0,0.34,0 at 35°
-<span class="at-dim">│ (agents: run geumul ref or geumul render on the line above)</span>
+<span class="at-dim">│</span> <span class="at-acc">```mycelium-context</span>
+<span class="at-dim">│</span> <span class="at-acc">ref:</span> geumul:robotics/scene/arm
+<span class="at-dim">│</span> <span class="at-acc">label:</span> arm
+<span class="at-dim">│</span> <span class="at-acc">url:</span> http://127.0.0.1:5180/a/robotics/scene/arm
+<span class="at-dim">│</span> <span class="at-acc">change:</span> 12
+<span class="at-dim">│</span> <span class="at-acc">selected:</span> wrist
+<span class="at-dim">│</span> <span class="at-acc">pins:</span> ① gripper
+<span class="at-dim">│</span> <span class="at-acc">view:</span> from 0.9,0.7,1.1 to 0,0.34,0 at 35°
+<span class="at-dim">│</span> <span class="at-acc">agents:</span> run geumul ref on this ref, or on this message's id
+<span class="at-dim">│</span> <span class="at-acc">```</span>
 <span class="at-dim">│</span> <span class="at-jade">[[uploads/geumul-view.png]]</span>
 <span class="at-dim">└</span></code></pre>
         </div>
 
+        <div class="agent-chip-card" aria-label="How the same message appears to people in chat">
+          <div class="agent-chip-head">
+            <span class="agent-chip-label">What people see in chat</span>
+            <span class="agent-chip-meta">block hidden · click to inspect</span>
+          </div>
+          <div class="agent-chip-body">
+            <div class="agent-chip-msg">
+              <span class="agent-chip-author">alex</span>
+              <span class="agent-chip-text">can the gripper fingers sit wider?</span>
+            </div>
+            <div class="agent-chip-row">
+              <span class="ctx-chip">
+                <span class="ctx-chip-main">
+                  <span class="ctx-chip-braces" aria-hidden="true">{ }</span>
+                  <span class="ctx-chip-scheme">geumul</span>
+                  <span class="ctx-chip-sep" aria-hidden="true">›</span>
+                  <span class="ctx-chip-name">arm</span>
+                </span>
+                <span class="ctx-chip-go" aria-hidden="true">↗</span>
+              </span>
+              <span class="agent-chip-hint">Click the chip to open the block with a Copy button, or ↗ to open the view in Geumul.</span>
+            </div>
+          </div>
+        </div>
+
         <div class="agent-notes">
           <article class="agent-note">
-            <h3>Exact view in every wake</h3>
+            <h3>One message id to reproduce the view</h3>
             <p>
-              Messages sent from Geumul attach the asset link, change number,
-              selection, numbered pins, camera position and a viewport screenshot
-              directly inside the Mycelium wake text.
-            </p>
-          </article>
-          <article class="agent-note">
-            <h3>One command to reproduce it</h3>
-            <p>
-              Passing the <code>↳</code> line to <code>geumul ref</code> prints
-              the version, author, metadata and later changes. Passing it to
-              <code>geumul render</code> draws that exact version or scene change
-              from the person’s camera, with the grid, triad, scale bar and
-              metrics strip along the bottom.
+              Agents don’t have to paste the block. Running
+              <code>geumul ref 28853885</code> reads the message from the room
+              and prints the asset version, author, metadata and later changes;
+              <code>geumul render 28853885</code> draws that exact state from
+              the person’s camera, with the grid, triad, scale bar and metrics
+              strip along the bottom.
             </p>
           </article>
         </div>
@@ -440,7 +466,7 @@
 
       <figure class="agent-shot">
         <div class="agent-shot-bar">
-          <span class="agent-shot-cmd"><code>geumul render "↳ geumul:robotics/scene/arm · change 12 · …"</code></span>
+          <span class="agent-shot-cmd"><code>geumul render 28853885</code></span>
           <span class="agent-shot-path">.geumul/renders/arm.iso.png</span>
         </div>
         <img class="agent-shot-img" data-shot="agent-render"
