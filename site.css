@@ -2,8 +2,8 @@
  * geumul-io.github.io · site.css
  *
  * Architectural 3D-studio layout using geumul's own shell tokens and bojagi
- * mark palette (indigo, ochre, vermilion, jade). Tight editor radii, crisp
- * hairlines, self-hosted fonts (zero third-party requests), light + dark.
+ * natural-dye mark palette (indigo, safflower, persimmon, moss). Tight editor
+ * radii, crisp hairlines, self-hosted fonts (zero third-party requests), light + dark.
  */
 
 @font-face {
@@ -54,10 +54,12 @@
   --accent-soft: rgba(92, 199, 210, 0.13);
   --accent-fg: #06181b;
 
-  --indigo: #3d63b8;
-  --red: #d4553f;
-  --yellow: #e8b93f;
-  --jade: #4c9a7a;
+  --indigo: #8193d6;
+  --red: #e08356;
+  --yellow: #e8a6b4;
+  --jade: #9bb57e;
+  --jade-text: #9bb57e;
+  --warn-text: #e08356;
 
   --panel-bg: rgba(18, 21, 27, 0.80);
   --panel-border: rgba(255, 255, 255, 0.13);
@@ -94,6 +96,12 @@
     --accent: #096a7b;
     --accent-soft: rgba(9, 106, 123, 0.10);
     --accent-fg: #ffffff;
+    --indigo: #33437a;
+    --red: #c4602f;
+    --yellow: #cd657c;
+    --jade: #6f8a55;
+    --jade-text: #5b7145;
+    --warn-text: #a75228;
 
     --panel-bg: rgba(255, 255, 255, 0.86);
     --panel-border: rgba(17, 20, 24, 0.14);
@@ -121,6 +129,12 @@
   --accent: #096a7b;
   --accent-soft: rgba(9, 106, 123, 0.10);
   --accent-fg: #ffffff;
+  --indigo: #33437a;
+  --red: #c4602f;
+  --yellow: #cd657c;
+  --jade: #6f8a55;
+  --jade-text: #5b7145;
+  --warn-text: #a75228;
 
   --panel-bg: rgba(255, 255, 255, 0.86);
   --panel-border: rgba(17, 20, 24, 0.14);
@@ -413,7 +427,7 @@ a.hero-meta-note:hover { color: var(--accent); }
 }
 .copy:hover { border-color: var(--accent); }
 .copy svg { grid-area: 1 / 1; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.18s, transform 0.2s var(--ease); }
-.copy .i-check { opacity: 0; transform: scale(0.6); color: var(--jade); }
+.copy .i-check { opacity: 0; transform: scale(0.6); color: var(--jade-text); }
 .copy.is-copied .i-copy { opacity: 0; transform: scale(0.6); }
 .copy.is-copied .i-check { opacity: 1; transform: none; }
 
@@ -646,7 +660,7 @@ a.hero-meta-note:hover { color: var(--accent); }
 .wb-tab:last-child { border-bottom: 0; }
 .wb-tab:hover { background: var(--btn-out-bg); }
 .wb-tab.is-active { background: var(--paper); }
-.wb-dot { width: 9px; height: 9px; border-radius: 2px; margin-top: 6px; flex: none; opacity: 0.45; transition: opacity 0.16s; }
+.wb-dot { width: 9px; height: 9px; border-radius: 2px; margin-top: 6px; flex: none; opacity: 0.72; transition: opacity 0.16s; }
 .wb-tab.is-active .wb-dot { opacity: 1; }
 .wb-dot--indigo { background: var(--indigo); }
 .wb-dot--yellow { background: var(--yellow); }
@@ -761,8 +775,8 @@ a.hero-meta-note:hover { color: var(--accent); }
 .agent-pre code { font-family: inherit; font-size: inherit; color: inherit; background: none; padding: 0; }
 .at-dim  { color: var(--ink-3); }
 .at-acc  { color: var(--accent); }
-.at-jade { color: var(--jade); }
-.at-warn { color: var(--yellow); }
+.at-jade { color: var(--jade-text); }
+.at-warn { color: var(--warn-text); }
 
 .agent-chip-card {
   border: 1px solid var(--line-2);
@@ -934,7 +948,7 @@ a.hero-meta-note:hover { color: var(--accent); }
 .tree-row.is-active { background: var(--paper); border-left-color: var(--accent); color: var(--ink); }
 .tree-path strong { color: var(--ink); font-weight: 500; }
 .tree-tag { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
-.tree-tag--jade { color: var(--jade); }
+.tree-tag--jade { color: var(--jade-text); }
 
 .disk-inspector {
   border: 1px solid var(--line);
