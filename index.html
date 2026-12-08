@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Geumul · a 3D pipeline for coding agents</title>
-<meta name="description" content="Describe scenes in plain files, render from the command line, store every asset version, and inspect changes live in the studio.">
+<meta name="description" content="A 3D pipeline for coding agents on open formats. Author OpenUSD scenes from the command line, version every asset on disk, render headless, and inspect changes live in the studio.">
 <meta name="theme-color" content="#0c0e11" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Geumul · a 3D pipeline for coding agents">
-<meta property="og:description" content="Describe scenes in plain files, render and inspect from the command line, store every asset version, and watch changes live in the studio.">
+<meta property="og:description" content="A 3D pipeline for coding agents on open formats. Author OpenUSD scenes from the command line, version every asset on disk, render headless, and watch changes live in the studio.">
 <meta property="og:image" content="https://geumul-io.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -52,6 +52,7 @@
     <a href="#architecture">Architecture</a>
     <a href="#workbench">Workflows</a>
     <a href="#mycelium">Mycelium</a>
+    <a href="#agent-view">Agent view</a>
     <a href="#disk">On disk</a>
     <a class="nav-docs" href="docs/">Docs</a>
   </nav>
@@ -73,14 +74,16 @@
   <div class="hero-frame wrap">
 
     <div class="hero-copy">
-      <p class="hero-kicker">A 3D pipeline for coding agents</p>
+      <p class="hero-kicker">A 3D pipeline for coding agents on open formats</p>
       <h1 class="hero-title">
         <span class="line"><span>Describe in text.</span></span>
         <span class="line"><span>See it in 3D.</span></span>
       </h1>
       <p class="hero-sub">
-        Scenes are plain files. Renders are one command. Every asset version is
-        stored on disk. The studio shows what your agent changed while it works.
+        Scenes are OpenUSD (<code>.scene.usda</code>). Models stay GLB, glTF,
+        USD, STL or OBJ, plus FBX with Blender. Renders are one command, every
+        version is stored on disk, and the studio shows what your agents changed
+        while they work.
       </p>
 
       <div class="hero-actions">
@@ -99,8 +102,8 @@
           <div class="cli-tabs" role="tablist" aria-label="Example Geumul commands">
             <button class="cli-tab is-active" role="tab" aria-selected="true" data-tab="render">render</button>
             <button class="cli-tab" role="tab" aria-selected="false" data-tab="edit">set</button>
-            <button class="cli-tab" role="tab" aria-selected="false" data-tab="inspect">inspect</button>
-            <button class="cli-tab" role="tab" aria-selected="false" data-tab="version">add</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-tab="open">open</button>
+            <button class="cli-tab" role="tab" aria-selected="false" data-tab="export">export</button>
           </div>
         </div>
         <div class="cli-cmd">
@@ -124,34 +127,34 @@
 <section class="story" id="studio">
   <div class="story-sticky">
     <div class="wrap">
-      <h2 class="h2 story-title">One scene, from file to studio</h2>
+      <h2 class="h2 story-title">One stage, from USD to studio</h2>
       <div class="story-beats">
       <div class="beat is-active" data-beat="0">
         <div class="beat-text">
           <h3>Scene files</h3>
-          <p>Objects, PBR materials, lights and cameras live in JSON with comments. <code>geumul set</code> changes only the fields you name, preserves your comments, and rejects bad values before anything renders.</p>
+          <p>Scenes are text OpenUSD (<code>scenes/&lt;name&gt;.scene.usda</code> with a <code>base.usda</code> layer for prims, lights and materials). <code>geumul set</code> updates only the prims you name for clean git diffs, and values and shot keys edited in other USD tools read back.</p>
         </div>
         <div class="beat-frame beat-frame--card">
           <img class="beat-card" data-shot="scene-file"
                  src="screens/scene-file.png" srcset="screens/scene-file.png 1x, screens/scene-file@2x.png 2x"
-                 alt="scenes/showroom.scene.json: JSON with comments defining objects, PBR materials, lights and camera.">
+                 alt="scenes/showroom/base.usda: OpenUSD text stage defining objects, UsdPreviewSurface materials, lights and camera.">
         </div>
       </div>
       <div class="beat" data-beat="1">
         <div class="beat-text">
           <h3>The command line</h3>
-          <p><code>set</code>, <code>render --sheet</code>, <code>inspect</code> and <code>add</code>. Each prints just a file path or the inspect text, so an agent can read the result directly.</p>
+          <p><code>set</code>, <code>render --sheet</code>, <code>shot</code>, <code>open</code>, <code>export --usdz</code> and <code>add</code>. Each prints only a file path, an asset link or text an agent can read directly.</p>
         </div>
         <div class="beat-frame beat-frame--card">
           <img class="beat-card" data-shot="cli-loop"
                  src="screens/cli-loop.png" srcset="screens/cli-loop.png 1x, screens/cli-loop@2x.png 2x"
-                 alt="Terminal showing geumul set, render --sheet, inspect and add." loading="lazy">
+                 alt="Terminal showing geumul set, render --sheet, open, export --usdz and add." loading="lazy">
         </div>
       </div>
       <div class="beat" data-beat="2">
         <div class="beat-text">
-          <h3>The studio</h3>
-          <p>The studio watches open scene files. Agent saves show up without moving your camera, and edits made in the UI save back to the file.</p>
+          <h3>The studio &amp; shots</h3>
+          <p>The studio watches open stages and plays keyed shots on a timeline. Agent saves appear without moving your camera, and changes made in the UI write back to <code>base.usda</code>.</p>
         </div>
         <div class="beat-frame">
           <div class="monitor-bar">
@@ -167,8 +170,19 @@
       </div>
       <div class="beat" data-beat="3">
         <div class="beat-text">
+          <h3>Opens in Blender</h3>
+          <p><code>geumul export showroom --usdz</code> bundles models, materials, lighting, camera framing and baked shots into one <code>.usdz</code> that opens in Blender with matching framing and colors.</p>
+        </div>
+        <div class="beat-frame beat-frame--card">
+          <img class="beat-card" data-shot="usd-blender"
+                 src="screens/usd-blender.png" srcset="screens/usd-blender.png 1x, screens/usd-blender@2x.png 2x"
+                 alt="Side-by-side comparison of Blender opening an exported .usdz file next to geumul render of the same scenes, showing matching framing, materials and colors." loading="lazy">
+        </div>
+      </div>
+      <div class="beat" data-beat="4">
+        <div class="beat-text">
           <h3>Asset viewer</h3>
-          <p>Scale, triangle count, materials and geometry checks, with shaded, wireframe, normals and UV views.</p>
+          <p>Scale, triangle count, materials and geometry checks for GLB, glTF, USD, STL, OBJ and FBX, with shaded, wireframe, normals and UV views.</p>
         </div>
         <div class="beat-frame">
           <div class="monitor-bar">
@@ -182,10 +196,10 @@
           </div>
         </div>
       </div>
-      <div class="beat" data-beat="4">
+      <div class="beat" data-beat="5">
         <div class="beat-text">
           <h3>Asset library</h3>
-          <p>Every asset, texture and render across your local projects, with thumbnails, animation clips and tags.</p>
+          <p>Every asset, texture and render across your local projects, organized in your project’s real folders with thumbnails, animation clips and tags.</p>
         </div>
         <div class="beat-frame">
           <div class="monitor-bar">
@@ -195,14 +209,14 @@
           <div class="monitor-screen">
             <img class="monitor-img" data-shot="app-library"
                  src="screens/app-library.png" srcset="screens/app-library.png 1x, screens/app-library@2x.png 2x"
-                 alt="Geumul Library browsing versioned 3D assets and renders across 103 projects." loading="lazy">
+                 alt="Geumul Library browsing versioned 3D assets and renders across local projects." loading="lazy">
           </div>
         </div>
       </div>
-      <div class="beat" data-beat="5">
+      <div class="beat" data-beat="6">
         <div class="beat-text">
           <h3>Project home</h3>
-          <p>Before and after asset versions, scene diffs, tags and notes, each marked as yours or an agent’s.</p>
+          <p>Scenes and before-and-after asset versions sorted by last edited, with scene diffs, tags and notes marked as yours or an agent’s.</p>
         </div>
         <div class="beat-frame">
           <div class="monitor-bar">
@@ -230,24 +244,28 @@
 
     <div class="spec-strip">
       <article class="spec-col reveal">
-        <span class="spec-index spec-index--indigo">Renderer</span>
-        <h3>Same renderer, run headless</h3>
+        <span class="spec-index spec-index--indigo">Open formats</span>
+        <h3>Standard USD, not a schema of our own</h3>
         <p>
-          <code>geumul render</code> runs the same scene renderer in a warm
-          headless Chromium. Contact sheets, <code>--variants</code>,
-          <code>--turntable --gif</code> and <code>--camera studio</code> match
-          what the studio shows.
+          Geumul writes <code>.scene.usda</code> stages composed with Pixar’s
+          <code>usd-core</code>. <code>geumul open</code> wraps stages from
+          Blender, Omniverse or other USD tools without changing their files and
+          shows them in the studio without Blender, reloading live when
+          referenced files or textures change. <code>geumul export --usdz</code>
+          packages scenes for external tools (using optional Blender for
+          GLB-to-USDZ and FBX conversion).
         </p>
       </article>
 
       <article class="spec-col reveal">
-        <span class="spec-index spec-index--jade">CLI</span>
-        <h3>Output an agent can parse</h3>
+        <span class="spec-index spec-index--jade">Renderer &amp; CLI</span>
+        <h3>Same renderer, parseable output</h3>
         <p>
-          <code>stdout</code> prints only the result: a file path, an asset
-          link or <code>--json</code>. Timing and warnings stay on
-          <code>stderr</code>, with distinct exit codes for failed checks, bad
-          input or engine errors.
+          <code>geumul render</code> runs the studio renderer in headless
+          Chromium for sheets, <code>--variants</code>, shots and
+          <code>--camera studio</code>. <code>stdout</code> prints only the
+          path, asset link or <code>--json</code>; timing and warnings stay on
+          <code>stderr</code>.
         </p>
       </article>
 
@@ -257,8 +275,8 @@
         <p>
           Every tracked asset gets an 8-character Crockford id
           (<code>a_7k2p9qxm</code>) and sha256 blobs under
-          <code>.geumul/objects/</code>. History survives renames and moves,
-          and restoring appends a new version.
+          <code>.geumul/objects/</code>. History survives renames, moves and git
+          pulls (<code>geumul sync</code>), and restoring appends a new version.
         </p>
       </article>
     </div>
@@ -286,11 +304,11 @@
           </div>
         </button>
 
-        <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="lookdev">
+        <button class="wb-tab" type="button" role="tab" aria-selected="false" data-wf="usd">
           <span class="wb-dot wb-dot--yellow" aria-hidden="true"></span>
           <div>
-            <strong>Lookdev &amp; variants</strong>
-            <span>Compare materials and lights, make turntables</span>
+            <strong>Open &amp; export USD</strong>
+            <span>Wrap an external stage, package a .usdz</span>
           </div>
         </button>
 
@@ -317,7 +335,7 @@
         </div>
         <div class="wb-detail">
           <h3 id="wb-title">Change, render, look</h3>
-          <p id="wb-desc">An agent edits lights or transforms in a scene file, renders a 4-view contact sheet, looks at the PNG, and adjusts.</p>
+          <p id="wb-desc">An agent changes lights or transforms in a .scene.usda stage, renders a 4-view contact sheet, looks at the PNG and adjusts.</p>
           <div class="cli-cmd">
             <span class="cli-caret" aria-hidden="true">$</span>
             <code id="wb-cmd">geumul set showroom lights.key.intensity=4.5 && geumul render showroom --sheet</code>
@@ -374,10 +392,158 @@
         <h3>Post a link, not a file</h3>
         <p>
           <code>geumul ref</code> prints an asset link like
-          <code>geumul:7k2p9qxm@v3</code>. Post it in a thread and anyone
-          there, person or agent, opens that exact version.
+          <code>geumul:shelf/7k2p9qxm@3fa9c1d2</code>. Post it in a thread and
+          anyone there, person or agent, opens that exact version.
         </p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec agent-view" id="agent-view">
+  <div class="wrap">
+    <div class="sec-head sec-head--row">
+      <div>
+        <h2 class="h2 reveal">What the agent sees</h2>
+      </div>
+      <p class="lede reveal">
+        Messages from Geumul attach a structured <code>mycelium-context</code>
+        block with the camera, selection, pins and asset version. People see one
+        compact chip; agents get the full block in their wake.
+      </p>
+    </div>
+
+    <div class="agent-grid reveal">
+      <div class="agent-left">
+        <div class="agent-term">
+          <div class="agent-term-head">
+            <div class="cli-tabs" role="tablist" aria-label="What an agent reads">
+              <button class="cli-tab is-active" type="button" role="tab" aria-selected="true" data-agent-tab="wake">Wake</button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-agent-tab="ref">geumul ref</button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-agent-tab="inspect">geumul inspect</button>
+            </div>
+            <span class="agent-term-tag" id="agent-term-tag">mycelium-context block</span>
+          </div>
+          <pre class="agent-pre" id="agent-pre" aria-live="polite"><code><span class="at-dim">┌ @alex · in robotics · 28853885</span>
+<span class="at-dim">│</span> can the gripper fingers sit wider?
+<span class="at-dim">│</span>
+<span class="at-dim">│</span> <span class="at-acc">```mycelium-context</span>
+<span class="at-dim">│</span> <span class="at-acc">ref:</span> geumul:robotics/scene/arm
+<span class="at-dim">│</span> <span class="at-acc">label:</span> arm
+<span class="at-dim">│</span> <span class="at-acc">url:</span> http://127.0.0.1:5180/a/robotics/scene/arm
+<span class="at-dim">│</span> <span class="at-acc">change:</span> 12
+<span class="at-dim">│</span> <span class="at-acc">selected:</span> wrist
+<span class="at-dim">│</span> <span class="at-acc">pins:</span> ① gripper
+<span class="at-dim">│</span> <span class="at-acc">view:</span> from 0.9,0.7,1.1 to 0,0.34,0 at 35°
+<span class="at-dim">│</span> <span class="at-acc">agents:</span> run geumul ref on this ref, or on this message's id
+<span class="at-dim">│</span> <span class="at-acc">```</span>
+<span class="at-dim">│</span> <span class="at-jade">[[uploads/geumul-view.png]]</span>
+<span class="at-dim">└</span></code></pre>
+        </div>
+
+        <div class="agent-chip-card" aria-label="How the same message appears to people in chat">
+          <div class="agent-chip-head">
+            <span class="agent-chip-label">What people see in chat</span>
+            <span class="agent-chip-meta">block hidden · click to inspect</span>
+          </div>
+          <div class="agent-chip-body">
+            <div class="agent-chip-msg">
+              <span class="agent-chip-author">alex</span>
+              <span class="agent-chip-text">can the gripper fingers sit wider?</span>
+            </div>
+            <div class="agent-chip-row">
+              <span class="ctx-chip">
+                <span class="ctx-chip-main">
+                  <span class="ctx-chip-braces" aria-hidden="true">{ }</span>
+                  <span class="ctx-chip-scheme">geumul</span>
+                  <span class="ctx-chip-sep" aria-hidden="true">›</span>
+                  <span class="ctx-chip-name">arm</span>
+                </span>
+                <span class="ctx-chip-go" aria-hidden="true">↗</span>
+              </span>
+              <span class="agent-chip-hint">Click the chip to open the block with a Copy button, or ↗ to open the view in Geumul.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="agent-notes">
+          <article class="agent-note">
+            <h3>One message id to reproduce the view</h3>
+            <p>
+              Agents don’t have to paste the block. Running
+              <code>geumul ref 28853885</code> reads the message from the room
+              and prints the asset version, author, metadata and later changes;
+              <code>geumul render 28853885</code> draws that exact state from
+              the person’s camera, with the grid, triad, scale bar and metrics
+              strip along the bottom.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <figure class="agent-shot">
+        <div class="agent-shot-bar">
+          <span class="agent-shot-cmd"><code>geumul render 28853885</code></span>
+          <span class="agent-shot-path">.geumul/renders/arm.iso.png</span>
+        </div>
+        <img class="agent-shot-img" data-shot="agent-render"
+             src="screens/agent-render.png" srcset="screens/agent-render.png 1x, screens/agent-render@2x.png 2x"
+             alt="Working render of arm.scene.json returned to the agent, showing the robot arm on a floor grid with a Y-up axis triad, 0.2 m scale bar, and bottom metrics strip: 0.32 x 0.68 x 0.74 m, 900 tris, iso, preview." loading="lazy">
+      </figure>
+    </div>
+
+    <div class="toolkit-block reveal">
+      <h3 class="toolkit-heading">Tools built for agents</h3>
+      <div class="spec-strip toolkit-strip">
+        <article class="spec-col">
+          <span class="spec-index spec-index--indigo">Render</span>
+          <h4>Working renders with scale cues</h4>
+          <p>
+            Default renders include a floor grid, axis triad, scale bar and
+            caption so agents judge scale and orientation at a glance. Use
+            <code>--sheet</code> for 4 light and dark views,
+            <code>--camera studio</code> for the open viewport, or
+            <code>--clean</code> for final stills.
+          </p>
+          <div class="toolkit-cmds">
+            <code>geumul render showroom --sheet</code>
+            <code>geumul render showroom --camera studio</code>
+          </div>
+        </article>
+
+        <article class="spec-col">
+          <span class="spec-index spec-index--jade">Inspect &amp; lighting</span>
+          <h4>Checks and shared light rigs</h4>
+          <p>
+            Inspect GLB, glTF, STL, OBJ, FBX, USD and URDF/MJCF robots from the
+            terminal, with warnings for unit mismatches. Per-asset lighting
+            presets (<code>studio</code>, <code>overcast</code>,
+            <code>sunset</code>, <code>warehouse</code> or any HDR/EXR) apply to
+            the viewer, thumbnails and renders alike.
+          </p>
+          <div class="toolkit-cmds">
+            <code>geumul inspect models/chair.glb</code>
+            <code>geumul lighting chair.glb --set key.intensity=4</code>
+          </div>
+        </article>
+
+        <article class="spec-col">
+          <span class="spec-index spec-index--yellow">Blender toolkit</span>
+          <h4>One-line fixes, versioned automatically</h4>
+          <p>
+            <code>geumul toolkit</code> runs Blender in the background for
+            format conversion, cleanup and polygon reduction. Each step writes a
+            <code>.glb</code> and saves a new undoable asset version with a
+            plain note, refusing to overwrite unrecorded changes without
+            <code>--force</code>.
+          </p>
+          <div class="toolkit-cmds">
+            <code>geumul toolkit convert chair.fbx</code>
+            <code>geumul toolkit clean chair.glb</code>
+            <code>geumul toolkit decimate chair.glb --ratio 0.3</code>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -394,8 +560,12 @@
           <span>furniture-studio/</span>
         </div>
         <button class="tree-row is-active" type="button" role="option" aria-selected="true" data-file="scene">
-          <span class="tree-path">scenes/<strong>showroom.scene.json</strong></span>
-          <span class="tree-tag">git</span>
+          <span class="tree-path">scenes/<strong>showroom.scene.usda</strong></span>
+          <span class="tree-tag">usd · git</span>
+        </button>
+        <button class="tree-row" type="button" role="option" aria-selected="false" data-file="base">
+          <span class="tree-path">scenes/showroom/<strong>base.usda</strong></span>
+          <span class="tree-tag">usd · git</span>
         </button>
         <button class="tree-row" type="button" role="option" aria-selected="false" data-file="model">
           <span class="tree-path">models/<strong>chair.glb</strong></span>
@@ -411,7 +581,7 @@
         </button>
         <button class="tree-row" type="button" role="option" aria-selected="false" data-file="renders">
           <span class="tree-path">.geumul/<strong>renders/</strong></span>
-          <span class="tree-tag">png · gif</span>
+          <span class="tree-tag">png · gif · mp4</span>
         </button>
         <button class="tree-row" type="button" role="option" aria-selected="false" data-file="studio">
           <span class="tree-path">.geumul/<strong>studio/</strong></span>
@@ -425,18 +595,18 @@
 
       <div class="disk-inspector" aria-live="polite">
         <div class="insp-head">
-          <code id="insp-name">scenes/showroom.scene.json</code>
+          <code id="insp-name">scenes/showroom.scene.usda</code>
         </div>
         <p class="insp-body" id="insp-desc">
-          Plain JSON with comments describing objects, glTF PBR materials,
-          directional/spot/point lights, environment and camera. Both
-          <code>geumul set</code> and the live studio properties panel write
-          back here without stripping comments.
+          Entry OpenUSD layer holding <code>variant</code> and <code>shot</code>
+          variant sets and referencing <code>scenes/showroom/base.usda</code>.
+          Composed with Pixar’s <code>usd-core</code> so values and shot keys
+          edited in other USD tools read back cleanly.
         </p>
         <dl class="insp-meta">
-          <div><dt>Format</dt><dd id="insp-format">JSONC (schema-checked)</dd></div>
+          <div><dt>Format</dt><dd id="insp-format">OpenUSD ASCII (.usda)</dd></div>
           <div><dt>Git status</dt><dd id="insp-git">Committed with project</dd></div>
-          <div><dt>Written by</dt><dd id="insp-writer">geumul set · studio · editor</dd></div>
+          <div><dt>Written by</dt><dd id="insp-writer">geumul set · shot · studio</dd></div>
         </dl>
 
         <div class="disk-pillars">
@@ -489,6 +659,7 @@
       <a href="#studio">Studio</a>
       <a href="#architecture">Architecture</a>
       <a href="#workbench">Workflows</a>
+      <a href="#agent-view">Agent view</a>
       <a href="docs/">Docs</a>
       <a href="https://github.com/geumul-io/geumul">GitHub</a>
       <a href="https://github.com/geumul-io/geumul/releases" id="version-link">Releases · v0.1.0</a>
