@@ -243,17 +243,17 @@
     wake: {
       tag: 'mycelium-context block',
       html:
-        '<span class="at-dim">┌ @alex · in robotics · 28853885</span>\n' +
-        '<span class="at-dim">│</span> can the gripper fingers sit wider?\n' +
+        '<span class="at-dim">┌ @alex · in showcase · 28853885</span>\n' +
+        '<span class="at-dim">│</span> can the knot sit closer to the steps?\n' +
         '<span class="at-dim">│</span>\n' +
         '<span class="at-dim">│</span> <span class="at-acc">```mycelium-context</span>\n' +
-        '<span class="at-dim">│</span> <span class="at-acc">ref:</span> geumul:robotics/scene/arm\n' +
-        '<span class="at-dim">│</span> <span class="at-acc">label:</span> arm\n' +
-        '<span class="at-dim">│</span> <span class="at-acc">url:</span> http://127.0.0.1:5180/a/robotics/scene/arm\n' +
-        '<span class="at-dim">│</span> <span class="at-acc">change:</span> 12\n' +
-        '<span class="at-dim">│</span> <span class="at-acc">selected:</span> wrist\n' +
-        '<span class="at-dim">│</span> <span class="at-acc">pins:</span> ① gripper\n' +
-        '<span class="at-dim">│</span> <span class="at-acc">view:</span> from 0.9,0.7,1.1 to 0,0.34,0 at 35°\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">ref:</span> geumul:showcase/scene/garden\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">label:</span> garden\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">url:</span> http://127.0.0.1:5180/a/showcase/scene/garden\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">change:</span> 7\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">selected:</span> knot\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">pins:</span> ① knot\n' +
+        '<span class="at-dim">│</span> <span class="at-acc">view:</span> from 7.76,5,13.02 to -0.09,1.67,-0.58 at 32°\n' +
         '<span class="at-dim">│</span> <span class="at-acc">agents:</span> run geumul ref on this ref, or on this message\'s id\n' +
         '<span class="at-dim">│</span> <span class="at-acc">```</span>\n' +
         '<span class="at-dim">│</span> <span class="at-jade">[[uploads/geumul-view.png]]</span>\n' +
@@ -263,23 +263,23 @@
       tag: 'read by message id',
       html:
         '<span class="at-dim">$</span> <span class="at-acc">geumul ref</span> 28853885\n' +
-        'scenes/arm.scene.usda  · 1 objects · change 12 of 12\n' +
-        'robot-arm   models/robot-arm.glb   <span class="at-jade">v3 by design</span> · "wider grip"\n' +
-        'selected    wrist\n' +
-        'pins        ① gripper [0, 0.62, -0.54]\n' +
-        'view        from 0.9,0.7,1.1 to 0,0.34,0 at 35°\n' +
-        '<span class="at-dim">[geumul] ref · 4ms · robotics/scene/arm</span>'
+        'scenes/garden.scene.usda  · 6 objects · change 7 of 7\n' +
+        'knot        models/knot-sculpture.glb   <span class="at-jade">v1 by design</span> · "bronze and jade ribbons"\n' +
+        'selected    knot\n' +
+        'pins        ① knot [-0.6, 1.9, 4.6]\n' +
+        'view        from 7.76,5,13.02 to -0.09,1.67,-0.58 at 32°\n' +
+        '<span class="at-dim">[geumul] ref · 4ms · showcase/scene/garden</span>'
     },
     inspect: {
       tag: 'geometry as text',
       html:
-        '<span class="at-dim">$</span> <span class="at-acc">geumul inspect</span> arm\n' +
-        'scenes/arm.scene.usda  · geumul scene · m · 1 objects · 1 lights\n' +
-        'size        0.32 × 0.68 × 0.74 m  (w × h × d)\n' +
-        'triangles   900  · clips: Idle, Wave, Pick\n' +
-        'materials   grip · steel · arm paint · base\n' +
-        'lights      key directional 4.5 lx · shadow\n' +
-        '<span class="at-dim">[geumul] inspect · 3ms · arm</span>'
+        '<span class="at-dim">$</span> <span class="at-acc">geumul inspect</span> garden\n' +
+        'scenes/garden.scene.usda  · geumul scene · m · 6 objects · 1 lights\n' +
+        'size        13.0 × 5.50 × 12.0 m  (w × h × d)\n' +
+        'triangles   542,440\n' +
+        'materials   lawn\n' +
+        'lights      sun directional 3.6 lx · shadow\n' +
+        '<span class="at-dim">[geumul] inspect · 3ms · garden</span>'
     }
   };
   var agentPre = $('#agent-pre code');
